@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite Data Analysis &amp; EO Dashboards | ShipItToSpace</title>
+<meta name="description" content="Earth observation studio in Guernsey. Satellite data analysis, live dashboards and custom apps for crop health, flooding, coastal and land-use change.">
+<link rel="canonical" href="https://shipitto.space/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#090B10">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShipItToSpace"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Earth observation, turned into decisions | ShipItToSpace">
+<meta property="og:description" content="Satellite data analysis, live dashboards and custom apps for teams who manage land, water and assets.">
+<meta property="og:url" content="https://shipitto.space/"><meta property="og:image" content="https://shipitto.space/media/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ShipItToSpace: Earth observation, turned into decisions">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Earth observation, turned into decisions | ShipItToSpace"><meta name="twitter:description" content="Satellite data analysis, live dashboards and custom apps for teams who manage land, water and assets."><meta name="twitter:image" content="https://shipitto.space/media/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shipitto.space/#org","name":"ShipItToSpace","url":"https://shipitto.space/","logo":"https://shipitto.space/icon-512.png","email":"hello@shipitto.space","description":"Earth observation studio: satellite data analysis, live dashboards and custom apps.","address":{"@type":"PostalAddress","addressRegion":"Guernsey","addressCountry":"GG"},"areaServed":["GG","JE","GB","FR","Europe"],"founder":{"@type":"Person","name":"Yuri Murray-Alves","jobTitle":"Founder","sameAs":["https://www.linkedin.com/in/yuriguernsey"]},"knowsAbout":["Earth observation","Remote sensing","Satellite imagery analysis","NDVI","Crop monitoring","Change detection","Flood mapping","Copernicus Sentinel","Landsat"]},{"@type":"WebSite","@id":"https://shipitto.space/#site","url":"https://shipitto.space/","name":"ShipItToSpace","publisher":{"@id":"https://shipitto.space/#org"},"inLanguage":"en-GB"},{"@type":"ProfessionalService","@id":"https://shipitto.space/#service","name":"ShipItToSpace","url":"https://shipitto.space/","image":"https://shipitto.space/media/og-image.jpg","email":"hello@shipitto.space","address":{"@type":"PostalAddress","addressRegion":"Guernsey","addressCountry":"GG"},"areaServed":"Europe","parentOrganization":{"@id":"https://shipitto.space/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Earth observation services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Satellite data analysis","description":"One-off analysis of satellite imagery: change detection, land-use mapping, crop, vegetation and water indices."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Earth observation dashboards","description":"Live monitoring dashboards that refresh with every satellite pass, with alerts and exports."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom EO tools and apps","description":"Custom software, APIs and processing pipelines built on satellite data."}}]}},{"@type":"FAQPage","@id":"https://shipitto.space/#faq","mainEntity":[{"@type":"Question","name":"What does it cost to get the satellite data?","acceptedAnswer":{"@type":"Answer","text":"Often nothing. Copernicus Sentinel and Landsat data are free and open, so most projects only pay for our time. When a question needs sharper detail, we source commercial imagery and pass the cost through at list price."}},{"@type":"Question","name":"What about cloudy days?","acceptedAnswer":{"@type":"Answer","text":"We mask cloud and shadow automatically and combine passes over time. Where cloud is persistent, radar from Sentinel-1 sees through it, day or night."}},{"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"It depends on the question and the sensor. We validate against ground data where you have it, and every deliverable states its accuracy and limitations plainly."}},{"@type":"Question","name":"What formats do you deliver?","acceptedAnswer":{"@type":"Answer","text":"Dashboards, reports, GeoTIFF and GeoJSON for GIS, CSV for spreadsheets and BI tools, and APIs for your own software."}},{"@type":"Question","name":"Can I start small and scale up?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many clients start with a one-off analysis, then turn it into a dashboard once the method is proven."}},{"@type":"Question","name":"Can you work in our cloud?","acceptedAnswer":{"@type":"Answer","text":"Yes. We can build pipelines in your AWS, Azure or Google Cloud account so the data and code stay with you."}}]}]}</script>
+<!-- Analytics: to add privacy-friendly Cloudflare Web Analytics (no cookies, no banner needed), paste your snippet here:
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"YOUR_TOKEN"}'></script> -->
+<meta name="claude:search" content="Website for ShipItToSpace, an Earth observation data company that analyses satellite imagery and builds dashboards, tools and apps from it. Sleek dark-and-white SaaS-style design with a video hero, product screenshot, data-source marquee, bento feature grid, before-and-after layer slider, pricing tiers with an annual switch, price calculator and comparison table, newsletter sign-up and enquiry form. Includes an animated sample crop-health dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, expert, product-grade. IDEA: the view from orbit, then the layer that explains it.
+   PICTURE: a slow satellite pass with an NDVI sweep; a before/after slider you drag yourself.
+   COLOUR: night ink for the hero and demo, clean white body, one signal orange. TYPE: Inter, tight headings.
+   LAYOUT: full-bleed video, then 1240px content with large rounded imagery and quiet grids. */
+:root{color-scheme:light;--ink:#0E1116;--mut:#525866;--dim:#6B7180;--line:#E7E8EC;--soft:#F5F6F8;--night:#090B10;--acc:#FF5B1F;--acc2:#D9470F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance;font-weight:600}
+a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn.or{background:var(--acc);color:#fff}.btn.or:hover{background:var(--acc2)}
+.btn.ln{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(8px)}
+.btn.gh{background:none;border:1px solid #D3D5DB;color:var(--ink)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.eyebrow{font-size:14px;font-weight:600;color:var(--acc2);margin-bottom:14px}
+.h2{font-size:clamp(32px,4vw,48px);line-height:1.08}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:620px;margin:18px 0 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.nav.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:#fff;letter-spacing:-.01em}
+.nav.solid .logo{color:var(--ink)}
+.links{display:flex;align-items:center;gap:28px;font-size:15px}.links a:not(.btn){color:rgba(255,255,255,.82);text-decoration:none}.links a:not(.btn):hover{color:#fff}
+.nav.solid .links a:not(.btn){color:var(--mut)}.nav.solid .links a:not(.btn):hover{color:var(--ink)}
+.menu{display:none;background:none;border:0;color:inherit;min-height:44px;min-width:44px;cursor:pointer}
+@media(max-width:860px){.links a:not(.btn){display:none}.links .btn{min-height:42px;padding:0 16px}}
+</style>
+<header class="nav" id="nav"><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#FF5B1F"/><circle cx="13" cy="13" r="4.2" fill="#fff"/><ellipse cx="13" cy="13" rx="10" ry="3.8" fill="none" stroke="#fff" stroke-width="1.4" transform="rotate(-28 13 13)"/></svg>ShipItToSpace</a>
+<div class="links"><a href="#services">Services</a><a href="#layers">Data layers</a><a href="#platform">Platform</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#f-017">Live demo</a><a class="btn or" href="#snapshot">Free snapshot</a></div>
+</nav></header>
+
+<main id="home">
+<style>
+.hero{position:relative;min-height:max(680px,100vh);display:flex;align-items:center;color:#fff;background:var(--night) url(media/hero-poster.jpg) center/cover;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,16,.86) 0%,rgba(9,11,16,.5) 45%,rgba(9,11,16,.08) 78%),linear-gradient(0deg,var(--night) 0%,rgba(9,11,16,0) 32%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:150px;padding-bottom:80px}
+.ann{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:14px;color:rgba(255,255,255,.9);text-decoration:none;margin-bottom:28px;transition:background .2s}
+.ann:hover{background:rgba(255,255,255,.14)}.ann .nw{background:var(--acc);color:#fff;font-weight:600;font-size:12px;padding:3px 9px;border-radius:999px}.ann .ar{transition:transform .2s}.ann:hover .ar{transform:translateX(3px)}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.045em;max-width:920px}
+.hero h1 em{font-style:normal;color:#FF8A5C}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.8);max-width:560px;margin:26px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hmeta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:72px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 36px;font-size:14px;color:rgba(255,255,255,.66)}.chips b{display:block;color:#fff;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.vctl{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.7)}
+.vctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center}
+.show{background:var(--night);color:#fff;position:relative;padding:0 0 clamp(56px,7vw,96px);overflow:hidden}
+.show::before{content:"";position:absolute;left:50%;top:10%;width:min(1100px,90vw);height:60%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,91,31,.22),transparent);filter:blur(30px);pointer-events:none}
+.frame{position:relative;display:block;max-width:1180px;margin:0 auto;border-radius:18px;padding:0 8px 8px;background:#12151C;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px -30px rgba(0,0,0,.8);transform:perspective(1600px) rotateX(var(--tilt,14deg));transform-origin:50% 0;transition:transform .1s linear;text-decoration:none}
+.frame .bar{display:flex;align-items:center;gap:7px;padding:12px 8px}.frame .bar i{width:11px;height:11px;border-radius:50%;background:#3A3F4C}.frame .bar i:nth-child(1){background:#FF5F57}.frame .bar i:nth-child(2){background:#FEBC2E}.frame .bar i:nth-child(3){background:#28C840}
+.frame .url{margin:0 auto;transform:translateX(-24px);font:500 12px Inter,sans-serif;color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);padding:5px 40px;border-radius:7px}
+.frame img{width:100%;height:auto;aspect-ratio:2004/1035;object-fit:cover;border-radius:12px;display:block}
+.frame .open{position:absolute;right:22px;bottom:22px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.frame:hover .open,.frame:focus-visible .open{opacity:1;transform:none}
+.mq{margin-top:clamp(48px,6vw,80px);text-align:center}
+.mq p{font-size:14px;color:rgba(255,255,255,.55);margin:0 0 22px}
+.mqv{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mqt{display:flex;width:max-content;gap:64px;animation:mq 38s linear infinite}
+.mqt span{font-size:20px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.62);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.mqt span::before{content:"";width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.3);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:640px){.hero .wrap{padding-bottom:90px}.frame{border-radius:12px;padding:5px}.frame img{border-radius:8px}.frame .bar{display:none}}
+</style>
+<section class="hero" id="top">
+<video id="hv" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+<div class="wrap">
+<a class="ann" href="#f-017"><span class="nw">New</span>Explore our live crop-health dashboard<span class="ar" aria-hidden="true">→</span></a>
+<h1>Earth observation, turned into <em>decisions.</em></h1>
+<p>We analyse satellite and Earth observation data, then build the dashboards, tools and apps that put it to work for your team.</p>
+<div class="cta"><a class="btn or" href="#snapshot">Get a free satellite snapshot</a><a class="btn ln" href="#contact" data-svc="Not sure yet">Start a project</a></div>
+<div class="hmeta">
+<div class="chips"><span><b>10 m</b>resolution, every pixel</span><span><b>~5 days</b>between passes</span><span><b>1972</b>archive to compare against</span></div>
+<div class="vctl"><span id="vlbl">Satellite pass · true colour</span><button type="button" id="vbtn" aria-label="Pause background video"><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button></div>
+</div>
+</div>
+</section>
+<section class="show" aria-label="Product preview">
+<div class="wrap">
+<a class="frame" id="frame" href="#f-017" aria-label="Open the live crop-health dashboard">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">shipitto.space/f/017</span></div>
+<img src="media/shot-demo.webp" alt="Crop-health dashboard showing a vegetation map, field alerts and a selected field's year" width="2004" height="1035">
+<span class="open">Open live demo →</span>
+</a>
+<div class="mq"><p>Built on open and commercial Earth observation data</p>
+<div class="mqv"><div class="mqt" aria-hidden="true" id="mqt"></div></div>
+<span style="position:absolute;left:-9999px">Data sources: Copernicus Sentinel-1, Sentinel-2, Sentinel-3, Landsat 8 and 9, Copernicus DEM, ERA5 climate reanalysis, MODIS, commercial very-high-resolution imagery.</span>
+</div>
+</div>
+</section>
+
+
+<style>
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.svc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--soft);transition:transform .3s}
+.svc:hover{transform:translateY(-4px)}
+.svc .im{aspect-ratio:3/2;overflow:hidden}.svc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.svc:hover img{transform:scale(1.05)}
+.svc .tx{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.svc h3{font-size:24px}.svc p{margin:0;color:var(--mut)}
+.svc ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.svc li{display:flex;gap:10px;align-items:flex-start}.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:9px;flex:none}
+.svc a.more{margin-top:auto;padding-top:10px;font-weight:600;text-decoration:none;color:var(--ink)}.svc a.more:hover{color:var(--acc2)}
+@media(max-width:980px){.svcs{grid-template-columns:minmax(0,1fr)}.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.svc .im{aspect-ratio:auto}}
+@media(max-width:640px){.svc{display:flex}}
+</style>
+<section class="band" id="services"><div class="wrap">
+<div class="eyebrow">What we do</div>
+<h2 class="h2" style="max-width:760px">From raw pixels to the answer your team needs.</h2>
+<p class="lead">We handle the hard parts of satellite data, from finding the right sensor to clearing out cloud, and deliver something you can act on.</p>
+<div class="svcs">
+<article class="svc"><div class="im"><img src="media/svc-analysis.jpg" alt="Satellite image with changed areas highlighted in orange" loading="lazy"></div><div class="tx"><h3>Analysis</h3><p>A clear answer to a specific question, backed by the imagery and data behind it.</p><ul><li>Change detection and land-use mapping</li><li>Crop, vegetation and water indices</li><li>Report, maps and a repeatable method</li></ul><a class="more" href="#contact" data-svc="Analysis">Scope an analysis →</a></div></article>
+<article class="svc"><div class="im"><img src="media/svc-dashboards.jpg" alt="Vegetation index map of farmland, green for healthy and red for stressed" loading="lazy"></div><div class="tx"><h3>Dashboards</h3><p>Live views that refresh with every satellite pass, built around the decisions you make.</p><ul><li>Hosted, secure and shareable</li><li>Alerts when something changes</li><li>Exports to GIS, BI and spreadsheets</li></ul><a class="more" href="#f-017">See a live dashboard →</a></div></article>
+<article class="svc"><div class="im"><img src="media/svc-apps.jpg" alt="Water mask showing coastline and river in bright blue" loading="lazy"></div><div class="tx"><h3>Tools and apps</h3><p>Custom software and pipelines that bring EO data into your own products.</p><ul><li>Web and mobile apps, APIs</li><li>Processing pipelines in your cloud</li><li>Handover, docs and training</li></ul><a class="more" href="#contact" data-svc="Tools and apps">Discuss a build →</a></div></article>
+</div>
+</div></section>
+
+<style>
+.lay{background:var(--night);color:#fff}
+.lay .lead{color:rgba(255,255,255,.7)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:none;color:rgba(255,255,255,.8);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.cmp{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:15/9.4;background:#111;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.cmp .kn{position:absolute;top:50%;left:var(--p,50%);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);display:grid;place-items:center;pointer-events:none}
+.cmp .tg{position:absolute;top:18px;padding:6px 12px;border-radius:999px;background:rgba(9,11,16,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:600}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:28px;align-items:start}
+.lgrid p{margin:0;color:rgba(255,255,255,.72)}.lgrid b{color:#fff;font-weight:600}
+.ramp{height:10px;border-radius:5px;margin-top:10px}.rl{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lay" id="layers"><div class="wrap">
+<div class="eyebrow" style="color:#FF8A5C">See what the eye can't</div>
+<h2 class="h2" style="max-width:760px">Same place, same pass. Different questions answered.</h2>
+<p class="lead">Drag across the image. Satellites measure light far beyond what we see, which lets us map plant health, water and change at field scale.</p>
+<div class="tabs" role="group" aria-label="Comparison layer" id="tabs"></div>
+<div class="cmp" id="cmp" style="--p:50%">
+<img src="media/cmp-tc.jpg" alt="True-colour satellite image of farmland, a town and the coast">
+<img class="top" id="cmpTop" src="media/cmp-ndvi.jpg" alt="The same area processed as a vegetation index">
+<span class="hd"></span><span class="kn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+<span class="tg" style="left:18px">True colour</span><span class="tg" style="right:18px" id="cmpTag">Vegetation (NDVI)</span>
+<label for="cmpR" style="position:absolute;left:-9999px">Comparison position</label><input type="range" id="cmpR" min="0" max="100" value="50">
+</div>
+<div class="lgrid"><p id="cmpTxt"></p><div><div class="ramp" id="cmpRamp"></div><div class="rl"><span id="cmpLo"></span><span id="cmpHi"></span></div></div></div>
+<p style="font-size:13px;color:rgba(255,255,255,.5);margin:18px 0 0">Illustrative imagery rendered for this site.</p>
+</div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:56px}
+.bt{position:relative;border-radius:22px;background:var(--soft);border:1px solid var(--line);overflow:hidden;padding:28px;display:flex;flex-direction:column;gap:10px;min-height:300px;isolation:isolate}
+.bt::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,91,31,.09),transparent 60%)}
+.bt:hover::before{opacity:1}
+.bt h3{font-size:21px}.bt p{margin:0;color:var(--mut);font-size:15px;max-width:440px}
+.s4{grid-column:span 4}.s2{grid-column:span 2}
+.bt .vis{margin-top:auto;position:relative}
+.cloudv{height:230px;border-radius:14px;overflow:hidden;position:relative;margin-top:14px}
+.cloudv img{width:100%;height:100%;object-fit:cover}
+.cloudv .cl{position:absolute;border-radius:50%;background:rgba(240,242,246,.92);filter:blur(14px);animation:clr 6s ease-in-out infinite}
+.cloudv .hat{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(14,17,22,.0) 0 6px,rgba(14,17,22,.0) 6px 12px)}
+@keyframes clr{0%,15%{opacity:1;transform:scale(1)}45%,75%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+.cloudv .lb{position:absolute;left:12px;bottom:12px;background:rgba(14,17,22,.78);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.orb{width:100%;height:170px}
+.orb .sat{transform-origin:110px 85px;animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.toasts{display:grid;gap:8px}
+.toast{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 16px -10px rgba(14,17,22,.25);animation:tin .6s both}
+.toast:nth-child(2){animation-delay:.15s}.toast:nth-child(3){animation-delay:.3s}
+.toast i{width:8px;height:8px;border-radius:50%;flex:none}.toast b{font-weight:600}.toast span{color:var(--dim);margin-left:auto;font-size:12px;white-space:nowrap}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.arch{display:flex;align-items:flex-end;gap:3px;height:120px}
+.arch i{flex:1;background:#D9DCE2;border-radius:2px 2px 0 0}.arch i.hi{background:var(--acc)}
+.archl{display:flex;justify-content:space-between;font:500 12px "JetBrains Mono",monospace;color:var(--dim);margin-top:8px}
+.code{background:var(--night);color:#C9CED8;border-radius:12px;padding:14px;font:12.5px/1.6 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+.code .k{color:#FF8A5C}.code .s{color:#7FD1A1}
+.fmts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fmts span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+[data-r]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}[data-r].in{opacity:1;transform:none}
+@media(max-width:980px){.s4,.s2{grid-column:span 6}.bt{min-height:0}}
+@media(min-width:620px) and (max-width:980px){.s2{grid-column:span 3}}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
+</style>
+<section class="band" id="platform"><div class="wrap">
+<div class="eyebrow">Platform</div>
+<h2 class="h2" style="max-width:780px">The hard parts of satellite data, handled.</h2>
+<p class="lead">Every project runs on the same pipeline: cleaned, comparable data delivered on a schedule, in the formats your team already uses.</p>
+<div class="bento">
+<article class="bt s4 spot" data-r><h3>Cloud-free, every time</h3><p>Clouds and their shadows are masked automatically. Gaps are filled from neighbouring passes, and radar sees through when the weather won't clear.</p>
+<div class="cloudv vis"><img src="media/use-crops.jpg" alt="Farmland from orbit" loading="lazy"><span class="cl" style="left:8%;top:14%;width:180px;height:110px"></span><span class="cl" style="left:46%;top:40%;width:240px;height:130px;animation-delay:.3s"></span><span class="cl" style="left:74%;top:6%;width:160px;height:100px;animation-delay:.6s"></span><span class="lb">Cloud mask + gap fill</span></div></article>
+<article class="bt s2 spot" data-r><h3>Fresh data every ~5 days</h3><p>Every new pass lands in your dashboard automatically.</p>
+<svg class="orb vis" viewBox="0 0 220 170" aria-hidden="true"><circle cx="110" cy="85" r="34" fill="#1E3A5F"/><path d="M84 78c10 4 20-2 30 2s16 12 24 8" stroke="#3FB97A" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="110" cy="85" rx="78" ry="78" fill="none" stroke="#D3D6DD" stroke-dasharray="3 6"/><g class="sat"><rect x="183" y="80" width="10" height="10" rx="2" fill="#FF5B1F"/><rect x="174" y="83" width="8" height="4" fill="#0E1116"/><rect x="194" y="83" width="8" height="4" fill="#0E1116"/></g></svg></article>
+<article class="bt s2 spot" data-r><h3>Alerts, not just maps</h3><p>Know when something changes, without opening a dashboard.</p>
+<div class="toasts vis"><div class="toast"><i style="background:#FF5B1F"></i><b>Crop stress</b>· 5 fields<span>just now</span></div><div class="toast"><i style="background:#2896D2"></i><b>Reservoir</b>· −12% area<span>2 d</span></div><div class="toast"><i style="background:#3FB97A"></i><b>Green-up</b>· on schedule<span>5 d</span></div></div></article>
+<article class="bt s2 spot" data-r><h3>Fifty years of archive</h3><p>Compare today against any year back to 1972.</p>
+<div class="vis"><div class="arch" id="arch" aria-hidden="true"></div><div class="archl"><span>1972 Landsat</span><span>2015 Sentinel-2</span><span>Now</span></div></div></article>
+<article class="bt s2 spot" data-r><h3>Data where you work</h3><p>APIs and exports for GIS, BI tools and spreadsheets.</p>
+<div class="vis"><div class="code" aria-label="Example API response"><span class="k">GET</span> /v1/fields/126/ndvi
+{ <span class="s">"month"</span>: <span class="s">"2026-06"</span>,
+  <span class="s">"ndvi"</span>: 0.43,
+  <span class="s">"status"</span>: <span class="s">"stress"</span> }</div><div class="fmts"><span>GeoTIFF</span><span>GeoJSON</span><span>CSV</span><span>REST API</span></div></div></article>
+</div>
+</div></section>
+
+
+<style>
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;display:flex;align-items:flex-end}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover img{transform:scale(1.06)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,11,16,.88),rgba(9,11,16,.1) 60%)}
+.card{text-decoration:none}.card .more2{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:#FF8A5C}.card div{position:relative;z-index:1;padding:24px}.card h3{font-size:21px}.card p{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.8)}
+@media(max-width:980px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ind{grid-template-columns:minmax(0,1fr)}.card{aspect-ratio:4/3}}
+</style>
+<section class="band" id="industries"><div class="wrap">
+<div class="eyebrow">Industries</div>
+<h2 class="h2" style="max-width:760px">Built for teams who manage land, water and assets.</h2>
+<div class="ind">
+<a class="card" href="agriculture.html"><img src="media/use-crops.jpg" alt="Patchwork of crop fields from above" loading="lazy"><div><h3>Agriculture</h3><p>Field-level crop health, yield signals and grazing, every few days.</p><span class="more2">Learn more →</span></div></a>
+<a class="card" href="coasts-and-water.html"><img src="media/use-coast.jpg" alt="Coastline with shallow water and a headland" loading="lazy"><div><h3>Coasts and water</h3><p>Shoreline change, flooding, reservoir levels and water quality.</p><span class="more2">Learn more →</span></div></a>
+<a class="card" href="planning-and-property.html"><img src="media/use-urban.jpg" alt="Town beside the sea surrounded by fields" loading="lazy"><div><h3>Planning and property</h3><p>New building, land use and urban growth, tracked over time.</p><span class="more2">Learn more →</span></div></a>
+<a class="card" href="insurance-and-esg.html"><img src="media/use-risk.jpg" alt="Greyscale imagery with changed fields highlighted" loading="lazy"><div><h3>Insurance and ESG</h3><p>Independent evidence for claims, deforestation checks and reporting.</p><span class="more2">Learn more →</span></div></a>
+</div>
+</div></section>
+
+<style>
+.snap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,5vw,64px)}
+.snap ul{list-style:none;margin:22px 0 30px;padding:0;display:grid;gap:12px;font-size:16px}
+.snap li{display:flex;gap:12px;align-items:flex-start}.snap li svg{flex:none;margin-top:4px}
+.sheet{position:relative;background:#fff;border-radius:16px;box-shadow:0 30px 60px -30px rgba(14,17,22,.35);padding:18px;transform:rotate(1.5deg)}
+.sheet .hd{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--dim);margin-bottom:12px}
+.sheet .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet .g div{aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center}
+.sheet .g small{display:block;font-size:11px;color:var(--dim);margin-top:4px}
+.sheet .ln{height:8px;border-radius:4px;background:#ECEDF0;margin-top:10px}
+.sheet .tag{position:absolute;top:-14px;left:18px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+@media(max-width:860px){.snap{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}}
+</style>
+<section class="band" id="snapshot" style="padding-bottom:0"><div class="wrap">
+<div class="snap" data-r>
+<div><div class="eyebrow">Free, no obligation</div><h2 class="h2">Start with a free satellite snapshot of your site.</h2><p class="lead">Send us a location. We'll send back a one-page snapshot showing what satellites can already tell you about it, so you can judge the value before spending anything.</p>
+<ul><li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Latest cloud-free true-colour image</li><li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Vegetation and water layers</li><li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>What changed over the last 12 months</li><li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Three questions the data could answer for you</li></ul>
+<a class="btn or" href="#contact" data-svc="Free snapshot">Request my free snapshot</a></div>
+<div class="sheet" aria-hidden="true"><span class="tag">Sample</span><div class="hd"><span>SATELLITE SNAPSHOT · YOUR SITE</span><span>1 page</span></div>
+<div class="g"><div style="background-image:url(media/use-crops.jpg)"></div><div style="background-image:url(media/svc-dashboards.jpg)"></div><div style="background-image:url(media/svc-analysis.jpg)"></div></div>
+<div class="g" style="margin-top:4px"><small>True colour</small><small>Vegetation</small><small>12-month change</small></div>
+<div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:82%"></div></div>
+</div>
+</div></section>
+<style>
+.prh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.bill button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:none;font:600 14px Inter,sans-serif;color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:8px}
+.bill button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(14,17,22,.12)}
+.bill .sv{font-size:11px;font-weight:700;color:#1F7A44;background:#DDF3E4;padding:2px 7px;border-radius:999px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
+.tier{border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px;background:#fff;position:relative}
+.tier.pop{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 30px 60px -30px rgba(14,17,22,.5)}
+.tier .badge{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--acc);color:#fff}
+.tier h3{font-size:20px}.tier .ds{margin:0;color:var(--mut);font-size:15px}.tier.pop .ds{color:rgba(255,255,255,.7)}
+.amt{display:flex;align-items:baseline;gap:6px;margin-top:6px}.amt b{font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1}.amt span{font-size:14px;color:var(--dim)}.tier.pop .amt span{color:rgba(255,255,255,.6)}
+.amt small{display:block;font-size:13px;color:var(--dim);min-height:20px}.tier.pop .amt small{color:rgba(255,255,255,.6)}
+.tier ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px;font-size:15px}
+.tier li{display:flex;gap:10px;align-items:flex-start}
+.tier li svg{flex:none;margin-top:3px}
+.tier .btn{margin-top:auto;width:100%}
+.tier.pop .btn{background:var(--acc)}
+.tier:not(.pop) .btn{background:none;border:1px solid #D3D5DB;color:var(--ink)}
+.calc{margin-top:16px;border-radius:22px;background:var(--soft);border:1px solid var(--line);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.calc h3{font-size:22px}
+.cf{display:grid;gap:18px;margin-top:18px}
+.cf .lr{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--mut)}.cf .lr b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cf label{color:inherit;font-size:14px;font-weight:500;display:inline}
+.cf input[type=range]{width:100%;accent-color:var(--acc);min-height:28px;padding:0;border:0;background:none}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D3D5DB;background:#fff;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.chipset button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.est{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.est .big{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.est p{margin:0;font-size:14px;color:var(--mut)}
+.cmpt{margin-top:56px;overflow-x:auto}
+.cmpt table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+.cmpt th,.cmpt td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmpt th:first-child,.cmpt td:first-child{text-align:left;color:var(--mut);font-weight:500}
+.cmpt thead th{font-weight:600;font-size:15px;color:var(--ink);position:sticky;top:0;background:#fff}
+.cmpt .grp td{padding-top:26px;font-weight:600;color:var(--ink);font-size:13px;border-bottom:0}
+.cmpt td.no{color:#B8BCC6}
+@media(max-width:980px){.tiers{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pricing" style="border-top:1px solid var(--line)"><div class="wrap">
+<div class="prh">
+<div><div class="eyebrow">Pricing</div><h2 class="h2" style="max-width:640px">Simple plans, with free open data underneath.</h2><p class="lead">Most projects run on Copernicus and Landsat data at no cost, so you pay for the work, not the pixels.</p></div>
+<div class="bill" role="group" aria-label="Billing period" id="bill"><button type="button" data-b="m" aria-pressed="false">Monthly</button><button type="button" data-b="y" aria-pressed="true">Annual <span class="sv">−20%</span></button></div>
+</div>
+<div class="tiers">
+<article class="tier" data-r><h3>Analysis</h3><p class="ds">A clear answer to one question.</p><div class="amt"><b>£2,500</b><span>from, per study</span></div><div class="amt" style="margin:0"><small>One-off, fixed price</small></div>
+<ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Scoped with you in one call</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Report, maps and source data</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Up to 3 years of history</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Delivered in 2–4 weeks</li></ul>
+<a class="btn" href="#contact" data-svc="Analysis">Scope an analysis</a></article>
+<article class="tier pop" data-r><span class="badge">Most popular</span><h3>Dashboard</h3><p class="ds">Live monitoring that updates every pass.</p><div class="amt"><b id="pDash">£390</b><span>/ month</span></div><div class="amt" style="margin:0"><small id="pDashN">Billed annually · up to 5,000 ha</small></div>
+<ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7FD1A1" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Refreshed every satellite pass</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7FD1A1" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Vegetation, water and change layers</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7FD1A1" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Email alerts and 5 team seats</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7FD1A1" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>CSV, GeoTIFF and GeoJSON exports</li></ul>
+<a class="btn" href="#contact" data-svc="Dashboards">Start with a dashboard</a></article>
+<article class="tier" data-r><h3>Platform</h3><p class="ds">EO data inside your own products.</p><div class="amt"><b>Custom</b></div><div class="amt" style="margin:0"><small>Scoped to your build</small></div>
+<ul><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited area and history</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>API, apps and custom models</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Runs in your AWS, Azure or Google Cloud</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Service-level agreement</li></ul>
+<a class="btn" href="#contact" data-svc="Tools and apps">Talk to us</a></article>
+</div>
+
+<div class="calc" data-r>
+<div><h3>Estimate a dashboard</h3><p style="margin:6px 0 0;color:var(--mut);font-size:15px">Move the sliders to see an indicative monthly price.</p>
+<div class="cf">
+<div><div class="lr"><label for="cArea">Area to monitor</label><b id="cAreaV">5,000 ha</b></div><input type="range" id="cArea" min="0" max="100" value="50"></div>
+<div><div class="lr"><span>How often it refreshes</span></div><div class="chipset" role="group" aria-label="Refresh rate" id="cFreq"><button type="button" data-v="1" aria-pressed="true">Every pass</button><button type="button" data-v=".85" aria-pressed="false">Weekly</button><button type="button" data-v=".7" aria-pressed="false">Fortnightly</button><button type="button" data-v=".55" aria-pressed="false">Monthly</button></div></div>
+<div><div class="lr"><span>Layers</span><b id="cLayN">2 included</b></div><div class="chipset" role="group" aria-label="Layers" id="cLay"><button type="button" data-l="veg" aria-pressed="true">Vegetation</button><button type="button" data-l="wat" aria-pressed="true">Water</button><button type="button" data-l="chg" aria-pressed="false">Change</button><button type="button" data-l="rad" aria-pressed="false">Radar (all-weather)</button></div></div>
+</div></div>
+<div class="est" aria-live="polite"><div style="font-size:14px;font-weight:600;color:var(--mut)">Estimated price</div><div class="big" id="cOut">£390</div><p id="cSub">per month, billed annually</p><a class="btn or" href="#contact" data-svc="Dashboards" id="cGo" style="margin-top:18px;width:100%">Get an exact quote</a></div>
+</div>
+
+<div class="cmpt" data-r>
+<table>
+<thead><tr><th scope="col">Compare plans</th><th scope="col">Analysis</th><th scope="col">Dashboard</th><th scope="col">Platform</th></tr></thead>
+<tbody id="cmpBody"></tbody>
+</table>
+</div>
+<p style="font-size:13px;color:var(--dim);margin:18px 0 0">Indicative prices in GBP. Commercial imagery, if needed, is passed through at cost.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:1px solid var(--line);padding-top:24px;position:relative}
+.steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-1px;left:0;width:40px;border-top:2px solid var(--acc);font:500 13px "JetBrains Mono",monospace;color:var(--acc2);padding-top:14px}
+.steps h3{font-size:20px;margin:28px 0 8px}.steps p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.demo{margin-top:clamp(72px,9vw,120px);border-radius:28px;background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
+.demo .tx{padding:clamp(32px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.demo p{margin:0;color:rgba(255,255,255,.72)}
+.demo .shot{position:relative;min-height:340px;background:url(media/svc-dashboards.jpg) center/cover}
+.demo .ui{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(9,11,16,.82);backdrop-filter:blur(10px);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demo .ui small{display:block;font-size:12px;color:rgba(255,255,255,.6)}.demo .ui b{font:500 22px "JetBrains Mono",monospace}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process" style="background:var(--soft)"><div class="wrap">
+<div class="eyebrow">How we work</div>
+<h2 class="h2" style="max-width:760px">Fixed scope, fast first results.</h2>
+<ol class="steps">
+<li><h3>Brief</h3><p>Your area, your question and the decision the data needs to support.</p></li>
+<li><h3>Source</h3><p>We choose sensors and dates, then remove cloud, shadow and noise.</p></li>
+<li><h3>Analyse and build</h3><p>Models, indices and your dashboard or app, shared as we go.</p></li>
+<li><h3>Deliver and run</h3><p>Handover and training, with fresh data every revisit if you want it.</p></li>
+</ol>
+<div class="demo">
+<div class="tx"><div class="eyebrow" style="color:#FF8A5C;margin:0">Live demo</div><h2 class="h2" style="font-size:clamp(28px,3.2vw,40px)">Watch Guernsey's fields change through a year.</h2><p>Switch layers, scrub through the months and inspect any pixel. Modelled on Guernsey's real coastline and landmarks, from St Peter Port to the airport, so you can explore freely.</p><div><a class="btn or" href="#f-017">Open project 017</a></div></div>
+<div class="shot" role="img" aria-label="Vegetation map with dashboard figures"><div class="ui"><div><small>Mean field NDVI</small><b>0.74</b></div><div><small>Healthy fields</small><b>92%</b></div><div><small>Alerts</small><b>5</b></div></div></div>
+</div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.ab .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.ab .why div{border:1px solid var(--line);border-radius:16px;padding:18px}.ab .why b{display:block;margin-bottom:4px}.ab .why span{font-size:15px;color:var(--mut)}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about" style="border-top:1px solid var(--line)"><div class="wrap ab">
+<div><div class="eyebrow">Who's behind it</div><h2 class="h2">A small studio that builds, not just reports.</h2></div>
+<div><p class="lead" style="margin-top:0">ShipItToSpace is run by Yuri Murray-Alves, a software engineer and product builder based in Guernsey. Before ShipItToSpace he founded the digital agency Aevea and held roles at Specsavers, Jumpman Gaming, WeAreAMPD and Submarine. He's also a director of Legocia Ltd, a UK engineering company.</p>
+<p class="lead">That background is the point: most EO firms stop at a report. We build the dashboard, the app or the pipeline your team actually uses every week.</p>
+<div class="why"><div><b>You talk to the builder</b><span>No account managers or hand-offs.</span></div><div><b>Fixed prices</b><span>Scoped up front, so there are no surprises.</span></div><div><b>Open data first</b><span>Free Copernicus and Landsat data wherever it does the job.</span></div><div><b>Yours to keep</b><span>Code, data and methods are handed over.</span></div></div>
+<p style="margin:24px 0 0"><a href="https://www.linkedin.com/in/yuriguernsey" style="font-weight:600;color:var(--acc2);text-decoration:none">Connect with Yuri on LinkedIn →</a></p></div>
+</div></section>
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--dim);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:12px 0 0;color:var(--mut)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap faq">
+<div><div class="eyebrow">FAQ</div><h2 class="h2">Good questions to ask any EO partner.</h2></div>
+<div>
+<details><summary>What does it cost to get the satellite data?</summary><p>Often nothing. Copernicus Sentinel and Landsat data are free and open, so most projects only pay for our time. When a question needs sharper detail, we source commercial imagery and pass the cost through at list price.</p></details>
+<details><summary>What about cloudy days?</summary><p>We mask cloud and shadow automatically and combine passes over time. Where cloud is persistent, radar from Sentinel-1 sees through it, day or night.</p></details>
+<details><summary>How accurate is it?</summary><p>It depends on the question and the sensor. We validate against ground data where you have it, and every deliverable states its accuracy and limitations plainly.</p></details>
+<details><summary>What formats do you deliver?</summary><p>Dashboards, reports, GeoTIFF and GeoJSON for GIS, CSV for spreadsheets and BI tools, and APIs for your own software.</p></details>
+<details><summary>Can I start small and scale up?</summary><p>Yes. Many clients start with a one-off analysis, then turn it into a dashboard once the method is proven.</p></details>
+<details><summary>Can you work in our cloud?</summary><p>Yes. We can build pipelines in your AWS, Azure or Google Cloud account so the data and code stay with you.</p></details>
+</div>
+</div></section>
+
+<style>
+.ct{background:var(--night);color:#fff}
+.ctg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.ct .lead{color:rgba(255,255,255,.7)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+input,select,textarea{font:16px Inter,sans-serif;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;width:100%}
+select option{color:var(--ink)}textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+.msg{font-weight:500;color:rgba(255,255,255,.85)}
+.conf{display:none;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:32px}.conf.on{display:block}
+.contact{display:grid;gap:18px;margin-top:36px;font-size:15px;color:rgba(255,255,255,.7)}.contact b{display:block;color:#fff;font-weight:600}
+.nlb{margin:0 0 16px;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;display:grid;gap:10px;background:rgba(255,255,255,.03)}.nlb b{font-size:17px}.nlb p{margin:0;font-size:14px;color:rgba(255,255,255,.65)}.nlr{display:flex;flex-wrap:wrap;gap:8px}.nlr input{flex:1 1 200px;width:auto;min-height:48px}.nlr .btn{background:#fff;color:var(--ink)}
+@media(max-width:900px){.ctg{grid-template-columns:minmax(0,1fr);gap:8px}}
+.tf{position:relative;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:rgba(255,255,255,.03);padding:clamp(22px,3.4vw,44px);min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+.tf .pb{position:absolute;left:0;top:0;height:3px;background:var(--acc);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.tfh{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.55);margin-bottom:28px;min-height:36px}
+.tfh button{background:none;border:0;color:rgba(255,255,255,.7);font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px;padding:0 4px;display:flex;align-items:center;gap:6px}.tfh button:hover{color:#fff}
+.tfq{flex:1;display:flex;flex-direction:column;animation:qin .45s cubic-bezier(.2,.7,.2,1) both}
+.tfq.back{animation-name:qback}
+@keyframes qin{from{opacity:0;transform:translateY(22px)}}@keyframes qback{from{opacity:0;transform:translateY(-22px)}}
+.tfn{display:flex;align-items:center;gap:8px;font:500 14px "JetBrains Mono",monospace;color:#FF8A5C;margin-bottom:10px}
+.tfq h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;outline:none}
+.tfq .hp{margin:10px 0 0;color:rgba(255,255,255,.6);font-size:15px}
+.ch{display:grid;gap:10px;margin-top:26px;max-width:520px}
+.ch button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 16px 10px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;font:500 16px Inter,sans-serif;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.ch button:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+.ch button kbd{flex:none;width:28px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font:600 12px Inter,sans-serif;color:rgba(255,255,255,.8)}
+.ch button .tk{margin-left:auto;opacity:0;transition:opacity .15s}
+.ch button[aria-pressed=true]{background:rgba(255,91,31,.16);border-color:var(--acc)}
+.ch button[aria-pressed=true] kbd{background:var(--acc);border-color:var(--acc);color:#fff}.ch button[aria-pressed=true] .tk{opacity:1}
+.ch button.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(.98)}}
+.tfi{margin-top:26px;width:100%;max-width:560px;background:none!important;border:0!important;border-bottom:2px solid rgba(255,255,255,.25)!important;border-radius:0!important;padding:8px 0!important;font:400 clamp(20px,2.2vw,26px) Inter,sans-serif!important;color:#fff;min-height:56px}
+.tfi:focus{outline:none;border-bottom-color:var(--acc)!important}
+textarea.tfi{min-height:110px;resize:none;line-height:1.4}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ideas button{min-height:38px;padding:0 14px;border-radius:999px;border:1px dashed rgba(255,255,255,.28);background:none;color:rgba(255,255,255,.78);font:500 13px Inter,sans-serif;cursor:pointer}.ideas button:hover{border-style:solid;color:#fff}
+.tff{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.tff .ok{min-height:48px;padding:0 22px}
+.tff .hint{font-size:13px;color:rgba(255,255,255,.5)}.tff .hint b{font-weight:600;color:rgba(255,255,255,.75)}
+.tff .skip{background:none;border:0;color:rgba(255,255,255,.65);font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.err{color:#FF9B7A;font-size:14px;font-weight:500;min-height:20px;margin-top:12px}
+.rv{display:grid;gap:2px;margin-top:22px}
+.rv div{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.rv dt{color:rgba(255,255,255,.55)}.rv dd{margin:0;color:#fff;white-space:pre-line;overflow-wrap:anywhere}
+.rv button{background:none;border:0;color:#FF8A5C;font:500 14px Inter,sans-serif;cursor:pointer;min-height:32px}
+.done{flex:1;display:flex;flex-direction:column;justify-content:center;animation:qin .5s both}
+.done .ok-ic{width:56px;height:56px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-bottom:22px}
+@media(max-width:560px){.rv div{grid-template-columns:minmax(0,1fr) auto}.rv dt{grid-column:1/-1}.tff .hint{display:none}}
+@media (hover:none){.tff .hint{display:none}.ch button kbd{display:none}.ch button{padding-left:16px}}
+</style>
+<section class="band ct" id="contact"><div class="wrap ctg">
+<div>
+<div class="eyebrow" style="color:#FF8A5C">Start a project</div>
+<h2 class="h2">Tell us the place and the question.</h2>
+<p class="lead">Nine quick questions, about a minute. We'll reply within two working days with the data that fits, a rough timeline and a fixed quote.</p>
+<div class="contact"><div><b>Email</b>hello@shipitto.space</div><div><b>Based in</b>Guernsey, working worldwide</div></div>
+
+</div>
+<div>
+<form class="nlb" id="nl" novalidate><b>The EO briefing</b><p>One email a month: new satellite data, what it's good for, and what we've built with it.</p><div class="nlr"><label for="nlE" style="position:absolute;left:-9999px">Email for the briefing</label><input id="nlE" type="email" autocomplete="email" placeholder="you@company.com"><button class="btn" type="submit">Subscribe</button></div><span class="msg" id="nlMsg" role="status" style="font-size:14px"></span></form>
+<div class="tf" id="tf" aria-label="Project enquiry">
+<span class="pb" id="tfPb" style="width:0%"></span>
+<div class="tfh"><button type="button" id="tfBack" aria-label="Previous question"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 11V3M3.5 6.5L7 3l3.5 3.5"/></svg>Back</button><span id="tfCount" aria-live="polite"></span></div>
+<div id="tfBody" style="flex:1;display:flex;flex-direction:column"></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<style>
+#mission{display:none;background:var(--night);color:#E9ECF3;min-height:100vh;padding-top:72px}
+#mission.on{display:block}
+#mission .wrap{max-width:1400px}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding:28px 0 20px}
+.mh h1{font-size:clamp(26px,3vw,38px);color:#fff}
+.msub{font-size:14px;color:#8B90A0;margin-top:6px}
+.mact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,91,31,.14);color:#FF8A5C;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}
+.dbtn{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #2C313C;background:#12151C;color:#E9ECF3;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dbtn:hover{border-color:#4A505E}.dbtn[aria-pressed=true]{background:#fff;color:#0E1116;border-color:#fff}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+.card2{background:#11141B;border:1px solid #1E222C;border-radius:20px}
+.mapc{padding:12px}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:2px 2px 12px}
+.seg2{display:flex;flex-wrap:wrap;gap:4px;background:#0B0D12;border-radius:999px;padding:4px}
+.seg2 button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:none;color:#A5AAB7;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.seg2 button[aria-pressed=true]{background:#fff;color:#0E1116}
+.zm{display:flex;gap:6px}.zm button{width:40px;height:40px;border-radius:10px;border:1px solid #2C313C;background:#12151C;color:#fff;font:500 18px Inter,sans-serif;cursor:pointer}
+.view{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1400/800;background:#0B1A2A;touch-action:none;cursor:crosshair;outline:none}
+.view.grab{cursor:grab}.view.drag{cursor:grabbing}
+.view:focus-visible{box-shadow:0 0 0 2px #FF5B1F}
+.stage{position:absolute;inset:0;transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stage.nt{transition:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage img:not([src]){visibility:hidden}
+.stage .nx{clip-path:inset(0 calc(100% - var(--s,0%)) 0 0)}
+.stage .cp{clip-path:inset(0 0 0 var(--c,50%))}
+.scanl{position:absolute;top:0;bottom:0;left:var(--s,0%);width:90px;margin-left:-90px;background:linear-gradient(90deg,transparent,rgba(255,91,31,.22));border-right:2px solid #FF5B1F;pointer-events:none}
+.vhud{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:rgba(9,11,16,.72);backdrop-filter:blur(6px);font-size:13px;font-weight:500;color:#fff;white-space:nowrap}
+.vleg{position:absolute;left:12px;bottom:12px;pointer-events:none}.vleg i{display:block;width:130px;height:8px;border-radius:4px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0E1116;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translate(12px,12px);display:none;white-space:nowrap;z-index:3}
+.tip b{display:block;font-weight:600}
+.cmph{position:absolute;top:0;bottom:0;left:var(--c,50%);width:44px;margin-left:-22px;cursor:ew-resize;display:none;z-index:2;touch-action:none}
+.cmph::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff}
+.cmph span{position:absolute;top:50%;left:2px;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cmptag{position:absolute;bottom:12px;right:12px;display:none}
+.vload{position:absolute;inset:0;display:grid;place-items:center;background:#0B1A2A;color:#A5AAB7;font-size:14px;z-index:4}
+.tl{display:flex;align-items:center;gap:10px;padding:14px 2px 4px}
+.tl .play{width:44px;height:44px;border-radius:50%;border:0;background:#FF5B1F;color:#fff;cursor:pointer;flex:none;display:grid;place-items:center}
+.months{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.months button{position:relative;height:56px;border:0;border-radius:8px;background:#161A22;color:#8B90A0;font:500 12px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 6px;overflow:hidden}
+.months button .b{position:absolute;left:4px;right:4px;bottom:24px;border-radius:3px 3px 0 0;background:#2A3A2E}
+.months button[aria-current=true]{background:#232835;color:#fff}.months button[aria-current=true] .b{background:#3FB97A}
+.months button .cl{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#8B90A0;opacity:var(--o,0)}
+.spdsel{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #2C313C;background:#12151C;color:#E9ECF3;font:500 13px Inter,sans-serif;width:auto}
+.side{padding:18px;display:flex;flex-direction:column;gap:16px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kp div{background:#0B0D12;border-radius:12px;padding:12px}.kp small{display:block;font-size:12px;color:#8B90A0}.kp b{font:500 19px "JetBrains Mono",monospace;color:#fff;white-space:nowrap}
+.kp .big{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.kp .big b{font-size:44px;line-height:1;color:#FF8A5C}
+.dlt{font:500 13px "JetBrains Mono",monospace}
+.sec h3{font-size:13px;font-weight:600;color:#A5AAB7;letter-spacing:0;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fcard{background:#0B0D12;border-radius:14px;padding:14px}
+.fcard .nm{font-size:18px;font-weight:600;color:#fff}.fcard .mt{font-size:13px;color:#8B90A0;margin-top:2px}
+.fr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #1E222C}.fr span:last-child{font-family:"JetBrains Mono",monospace;color:#fff}
+.fa{display:flex;gap:8px;margin-top:10px}.fa button{flex:1}
+.att{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.att button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid #1E222C;background:#0B0D12;color:#E9ECF3;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.att button:hover{border-color:#3A3F4C}.att .v{font-family:"JetBrains Mono",monospace;font-size:13px}
+.tag{font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:rgba(255,91,31,.16);color:#FF8A5C;margin-left:6px}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.g2 .card2{padding:18px}
+.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#A5AAB7;margin-top:8px}.lgd span{display:flex;align-items:center;gap:6px}.lgd i{width:14px;height:3px;border-radius:2px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:248px;overflow:auto}
+.log button{width:100%;display:flex;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;border:0;background:none;color:#E9ECF3;font:400 14px Inter,sans-serif;cursor:pointer}
+.log button:hover{background:#161A22}.log .tt{font-family:"JetBrains Mono",monospace;color:#FF8A5C;flex:none;font-size:13px;width:34px}
+.log .fut{opacity:.4}
+.mf{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:22px 0 44px;font-size:13px;color:#8B90A0}
+@media(max-width:1100px){.mg{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.side{display:flex}.g2{grid-template-columns:minmax(0,1fr)}.months button{height:46px}.months button span{font-size:10px}.tl{flex-wrap:wrap}.months{flex-basis:100%;order:3}}
+</style>
+<section id="mission" aria-label="Project dashboard">
+<div class="wrap">
+<div class="mh">
+<div><a href="#top" style="font-size:14px;color:#8B90A0;text-decoration:none">← Back to site</a><h2 id="mTitle" style="font-size:clamp(26px,3vw,38px);color:#fff">Guernsey crop health monitor</h2><div class="msub" id="mSub">Project 017</div></div>
+<div class="mact"><span class="pill"><i></i><span id="mPhase">Loading</span></span><button class="dbtn" type="button" id="csv">Copy CSV</button><button class="dbtn" type="button" id="share">Copy link</button></div>
+</div>
+<div id="mBody">
+<div class="mg">
+<div class="card2 mapc">
+<div class="tbar">
+<div class="seg2" role="group" aria-label="Map layer" id="mLayers"></div>
+<div style="display:flex;gap:8px;align-items:center"><button class="dbtn" type="button" id="cmpBtn" aria-pressed="false">Compare with Jan</button><div class="zm"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset view" style="font-size:13px">⤢</button></div></div>
+</div>
+<div class="view" id="view" tabindex="0" aria-label="Satellite map. Click a field to inspect it. Arrow keys change month.">
+<div class="stage" id="stage">
+<img id="imA" alt=""><img class="nx" id="imB" alt=""><img class="cp" id="imC" alt="" style="display:none">
+<canvas id="stc" width="1400" height="800" aria-hidden="true"></canvas><canvas id="sel" width="1400" height="800" aria-hidden="true"></canvas><div class="scanl" id="scanl" style="display:none"></div>
+</div>
+<div class="cmph" id="cmph"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+<div class="vhud"><span class="chip" id="hDate">Pass 1 · Jan</span><span class="chip" id="hCloud">Cloud 38%</span></div>
+<div class="vleg" id="vleg"><span class="chip"><span id="lLo"></span><i id="lBar"></i><span id="lHi"></span></span></div>
+<span class="chip cmptag" id="cmptag">January</span>
+<div class="tip" id="tip"></div>
+<div class="vload" id="vload">Loading imagery…</div>
+</div>
+<div class="tl">
+<button class="play" type="button" id="play" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+<div class="months" id="months" role="group" aria-label="Month"></div>
+<label for="spd" style="position:absolute;left:-9999px">Speed</label><select class="spdsel" id="spd"><option value=".6">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select>
+</div>
+</div>
+<div class="card2 side">
+<div class="kp">
+<div class="big"><div><small>Mean field NDVI</small><b id="kN">0.00</b></div><span class="dlt" id="kNd"></span></div>
+<div><small>Healthy area</small><b id="kH">0%</b></div>
+<div><small>Under stress</small><b id="kS">0 ha</b></div>
+<div><small>Open water</small><b id="kW">0 ha</b></div>
+<div><small>Changed this pass</small><b id="kC">0 ha</b></div>
+</div>
+<div class="sec"><h3><span>Selected field</span><span id="fHint" style="font-weight:500;color:#6B7180">click the map</span></h3><div id="fBox"><div class="fcard" style="color:#8B90A0;font-size:14px">Click any field on the map, or pick one below, to see its crop, size and vegetation through the year.</div></div></div>
+<div class="sec"><h3><span>Needs attention</span><span id="attN" style="font-weight:500;color:#6B7180"></span></h3><ul class="att" id="att"></ul></div>
+</div>
+</div>
+<div class="g2">
+<div class="card2"><div class="sec"><h3><span>Vegetation by crop</span><span id="hov" style="font:500 13px 'JetBrains Mono',monospace;color:#FF8A5C"></span></h3></div><div class="fig" id="chartBox"><svg id="chart" role="img" aria-label="Mean NDVI by crop for each month; click to jump to a month"></svg></div><div class="lgd" id="lgd"></div></div>
+<div class="card2"><div class="sec"><h3><span>Alerts</span><span id="alN" style="font-weight:500;color:#6B7180"></span></h3></div><ul class="log" id="log"></ul></div>
+</div>
+</div>
+<div class="mf"><span>Project page · shipitto.space/f/017 · Modelled imagery of Guernsey, not real satellite data · 1 px ≈ 13.6 m · Coastline © OpenStreetMap contributors</span><span>© ShipItToSpace Ltd</span></div>
+</div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px;padding-top:56px;padding-bottom:40px;font-size:15px}
+.fg nav{display:flex;flex-direction:column;gap:10px}.fg nav a{color:var(--mut);text-decoration:none}.fg nav a:hover{color:var(--ink)}.fg b{font-weight:600}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:36px;font-size:13px;color:var(--dim)}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer class="foot" id="foot"><div class="wrap">
+<div class="fg">
+<div><a class="logo" href="#top" style="color:var(--ink)"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#FF5B1F"/><circle cx="13" cy="13" r="4.2" fill="#fff"/><ellipse cx="13" cy="13" rx="10" ry="3.8" fill="none" stroke="#fff" stroke-width="1.4" transform="rotate(-28 13 13)"/></svg>ShipItToSpace</a><p style="color:var(--mut);margin:14px 0 0;max-width:320px">Earth observation analysis, dashboards and apps. Based in Guernsey.</p></div>
+<nav aria-label="Services"><b>Services</b><a href="#services">Analysis</a><a href="#services">Dashboards</a><a href="#services">Tools and apps</a></nav>
+<nav aria-label="Explore"><b>Explore</b><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#layers">Data layers</a><a href="#industries">Industries</a><a href="#f-017">Live demo</a></nav>
+<nav aria-label="Industries"><b>Industries</b><a href="agriculture.html">Agriculture</a><a href="coasts-and-water.html">Coasts and water</a><a href="planning-and-property.html">Planning and property</a><a href="insurance-and-esg.html">Insurance and ESG</a></nav>
+<nav aria-label="Company"><b>Company</b><a href="#about">About</a><a href="#snapshot">Free snapshot</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a></nav>
+</div>
+<div class="fb"><span>© <span id="yr"></span> ShipItToSpace · Earth observation and satellite data analysis, Guernsey, Channel Islands</span><span>Site imagery is modelled. Coastline © OpenStreetMap contributors.</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+/* nav + hero video */
+const nav=$('#nav'),onScroll=()=>nav.classList.toggle('solid',scrollY>40||$('#mission').classList.contains('on'));addEventListener('scroll',onScroll,{passive:true});onScroll();
+const hv=$('#hv');
+const setV=p=>{$('#vbtn').innerHTML=p?'<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>';$('#vbtn').setAttribute('aria-label',p?'Pause background video':'Play background video')};
+if(reduce){hv.removeAttribute('autoplay');hv.pause();setV(false)}else{hv.play().catch(()=>setV(false))}
+$('#vbtn').addEventListener('click',()=>{if(hv.paused){hv.play().catch(()=>{});setV(true)}else{hv.pause();setV(false)}});
+hv.addEventListener('timeupdate',()=>{const t=hv.currentTime;$('#vlbl').textContent=t>3.5&&t<9.5?'Satellite pass · vegetation (NDVI)':'Satellite pass · true colour'});
+
+/* compare slider */
+const CMP=[{id:'ndvi',name:'Vegetation (NDVI)',txt:'<b>Vegetation index.</b> Healthy plants reflect strongly in near-infrared. Green fields are thriving; orange and red are bare, harvested or stressed, often before it is visible on the ground.',ramp:'linear-gradient(90deg,#A50026,#F46D43,#FEE08B,#A6D96A,#1A9850,#006837)',lo:'Bare or stressed',hi:'Dense, healthy'},
+{id:'water',name:'Water',txt:'<b>Water mapping.</b> Water absorbs infrared light, so open water stands out clearly. Use it to track floods, reservoirs, rivers and shoreline change.',ramp:'linear-gradient(90deg,#14181F,#2896D2)',lo:'Land',hi:'Open water'},
+{id:'change',name:'Change',txt:'<b>Change detection.</b> Comparing passes over time flags what changed: cleared land, new building or a crop that failed. Orange is loss, green is new growth.',ramp:'linear-gradient(90deg,#E2531A,#6B7180,#3FB97A)',lo:'Loss',hi:'Gain'}];
+let cmpId='ndvi';
+const drawCmp=()=>{const c=CMP.find(x=>x.id===cmpId);$('#tabs').innerHTML=CMP.map(x=>`<button type="button" data-c="${x.id}" aria-pressed="${x.id===cmpId}">${x.name}</button>`).join('');
+ $('#cmpTop').src='media/cmp-'+c.id+'.jpg';$('#cmpTop').alt='The same area processed as '+c.name.toLowerCase();$('#cmpTag').textContent=c.name;$('#cmpTxt').innerHTML=c.txt;$('#cmpRamp').style.background=c.ramp;$('#cmpLo').textContent=c.lo;$('#cmpHi').textContent=c.hi};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cmpId=b.dataset.c;drawCmp()}});
+$('#cmpR').addEventListener('input',e=>$('#cmp').style.setProperty('--p',e.target.value+'%'));
+drawCmp();
+/* intro sweep on first view */
+{let done=false;const io=new IntersectionObserver(es=>{if(done||reduce||!es[0].isIntersecting)return;done=true;const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1400),v=50+40*Math.sin(k*Math.PI*1.5)*(1-k);$('#cmp').style.setProperty('--p',v+'%');$('#cmpR').value=v;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});io.observe($('#cmp'))}
+
+/* enquiry: one question at a time */
+let dbP=null;const getDb=()=>dbP||(dbP=(async()=>{try{return(window.claude&&await claude.use('db'))||null}catch(e){return null}})());
+const uid=async()=>{try{const u=await claude.use('user');return u?await u.id():null}catch(e){return null}};
+const tl=(p,ms=10000)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+const TFQ=[
+ {id:'service',type:'one',t:'What can we help you with?',opts:['A free satellite snapshot','A one-off analysis','A live dashboard','A custom tool or app','Not sure yet'],vals:['Free snapshot','Analysis','Dashboards','Tools and apps','Not sure yet']},
+ {id:'topics',type:'many',t:'What do you want to keep an eye on?',h:'Choose as many as you like.',opts:['Crops and vegetation','Water and coasts','Buildings and land use','Risk, insurance or ESG','Something else']},
+ {id:'size',type:'one',t:'Roughly how big is the area?',opts:['Under 1,000 ha','1,000 – 10,000 ha','10,000 – 100,000 ha','Bigger than that','Not sure']},
+ {id:'place',type:'text',t:'Where is it?',h:'A place name is plenty.',ph:'e.g. Guernsey, or 40 farms in Normandy',opt:true},
+ {id:'question',type:'long',t:'What do you want to know?',h:'In your own words, or start from an idea below.',ph:'Type your question…',ideas:['Which fields are struggling each week?','How has our coastline changed since 2015?','Where has new building appeared this year?','How much water is in our reservoirs?']},
+ {id:'timing',type:'one',t:'When do you need it?',opts:['As soon as possible','Within a month','This quarter','Just exploring']},
+ {id:'name',type:'text',t:'Nearly there. What\'s your name?',ph:'Your name',ac:'name'},
+ {id:'email',type:'email',t:a=>`Thanks, ${a.name.split(' ')[0]}. What's your work email?`,h:'We only use it to reply to you.',ph:'you@company.com',ac:'email'},
+ {id:'org',type:'text',t:'Which organisation are you with?',ph:'Company or team',ac:'organization',opt:true},
+ {id:'review',type:'review',t:'Here\'s what we\'ll send.'}];
+const LBL={service:'Help with',topics:'Looking at',size:'Area size',place:'Where',question:'Question',timing:'Timing',name:'Name',email:'Email',org:'Organisation'};
+const TF={i:0,a:{service:'',topics:[],size:'',place:'',question:'',timing:'',name:'',email:'',org:''},fromReview:false,sent:false};
+try{const d=JSON.parse(localStorage.getItem('sits-enquiry')||'null');if(d&&d.a)Object.assign(TF.a,d.a)}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem('sits-enquiry',JSON.stringify({a:TF.a}))}catch(e){}};
+const tfb=$('#tfBody'),KEYS='ABCDEFG';
+const valid=q=>{const v=TF.a[q.id];if(q.opt||q.type==='review')return'';if(q.type==='many')return v.length?'':'Pick at least one.';if(q.type==='email')return/^\S+@\S+\.\S+$/.test(v)?'':(v?'That email doesn\'t look quite right.':'Please add your email.');return String(v).trim()?'':(q.type==='one'?'Pick one to continue.':'Please fill this in.')};
+const tick='<svg class="tk" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#FF8A5C" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+const render=(dir='in')=>{const q=TFQ[TF.i],n=TF.i+1,tot=TFQ.length-1;
+ $('#tfPb').style.width=(TF.i/tot*100)+'%';$('#tfCount').textContent=q.type==='review'?'Review':`Question ${n} of ${tot}`;$('#tfBack').style.visibility=TF.i?'visible':'hidden';
+ const title=typeof q.t==='function'?q.t(TF.a):q.t,v=TF.a[q.id];let body='';
+ if(q.type==='one'||q.type==='many'){const vals=q.vals||q.opts;body=`<div class="ch" role="group" aria-labelledby="tfT">${q.opts.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${q.type==='many'?v.includes(vals[k]):v===vals[k]}"><kbd>${KEYS[k]}</kbd>${o}${tick}</button>`).join('')}</div>`}
+ else if(q.type==='long')body=`<label for="tfIn" style="position:absolute;left:-9999px">${title}</label><textarea id="tfIn" class="tfi" maxlength="1500" placeholder="${q.ph}">${esc(v)}</textarea><div class="ideas">${q.ideas.map(x=>`<button type="button" data-idea="${esc(x)}">${x}</button>`).join('')}</div>`;
+ else if(q.type==='review')body=`<dl class="rv">${Object.keys(LBL).map(k=>{const x=TF.a[k],s=Array.isArray(x)?x.join(', '):x;return`<div><dt>${LBL[k]}</dt><dd>${s?esc(s):'<span style="color:rgba(255,255,255,.35)">—</span>'}</dd><button type="button" data-edit="${k}">Edit</button></div>`}).join('')}</dl>`;
+ else body=`<label for="tfIn" style="position:absolute;left:-9999px">${title}</label><input id="tfIn" class="tfi" type="${q.type==='email'?'email':'text'}" ${q.ac?`autocomplete="${q.ac}"`:''} placeholder="${q.ph}" value="${esc(v)}">`;
+ const okTxt=q.type==='review'?'Send enquiry':TF.fromReview?'Back to review':'OK';
+ const hint=q.type==='long'?'<b>Enter ↵</b> to continue · <b>Shift + Enter</b> for a new line':q.type==='many'?'Press <b>A–E</b> to choose, <b>Enter ↵</b> to continue':q.type==='one'?'Press <b>'+KEYS.slice(0,q.opts.length).split('').join('</b>, <b>')+'</b>':'Press <b>Enter ↵</b>';
+ tfb.innerHTML=`<div class="tfq${dir==='back'?' back':''}"><div class="tfn">${q.type==='review'?'✓':n} <span aria-hidden="true">→</span></div><h3 id="tfT" tabindex="-1">${esc(title)}</h3>${q.h?`<p class="hp">${q.h}</p>`:''}${body}<div class="err" id="tfErr" role="alert"></div>
+ <div class="tff"><button class="btn or ok" type="button" id="tfOk">${okTxt} ${q.type==='review'?'':'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>'}</button>${q.opt?'<button class="skip" type="button" id="tfSkip">Skip</button>':''}<span class="hint">${hint}</span></div></div>`;
+ const inp=$('#tfIn');
+ if(inp){inp.addEventListener('input',()=>{TF.a[q.id]=inp.value;saveDraft();$('#tfErr').textContent=''});if(q.type==='long'){const fit=()=>{inp.style.height='auto';inp.style.height=Math.min(260,inp.scrollHeight)+'px'};inp.addEventListener('input',fit);fit()}}
+ if(TF.started){const f=inp||tfb.querySelector('.ch button[aria-pressed=true]')||tfb.querySelector('.ch button')||$('#tfOk');f&&f.focus({preventScroll:true});if(inp&&inp.setSelectionRange){const L=inp.value.length;try{inp.setSelectionRange(L,L)}catch(e){}}}};
+const go=(i,dir='in')=>{TF.i=Math.max(0,Math.min(TFQ.length-1,i));TF.started=true;render(dir)};
+const next=()=>{const q=TFQ[TF.i];if(q.type==='review'){send();return}const e=valid(q);if(e){$('#tfErr').textContent=e;return}
+ if(TF.fromReview){TF.fromReview=false;go(TFQ.length-1);return}go(TF.i+1)};
+const pick=k=>{const q=TFQ[TF.i],vals=q.vals||q.opts,val=vals[k];if(val===undefined)return;const b=tfb.querySelector(`[data-k="${k}"]`);
+ if(q.type==='many'){const s=TF.a.topics;const at=s.indexOf(val);if(at<0)s.push(val);else s.splice(at,1);b.setAttribute('aria-pressed',at<0);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');saveDraft();$('#tfErr').textContent='';return}
+ TF.a[q.id]=val;saveDraft();tfb.querySelectorAll('.ch button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.classList.add('pop');setTimeout(()=>{if(TFQ[TF.i]===q)next()},reduce?0:320)};
+$('#tf').addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('.ch [data-k]'))pick(+b.dataset.k);
+ else if(b=t.closest('[data-idea]')){const inp=$('#tfIn');inp.value=b.dataset.idea;TF.a.question=inp.value;saveDraft();inp.dispatchEvent(new Event('input'));inp.focus()}
+ else if(b=t.closest('[data-edit]')){TF.fromReview=true;go(TFQ.findIndex(q=>q.id===b.dataset.edit),'back')}
+ else if(t.closest('#tfOk'))next();
+ else if(t.closest('#tfSkip')){TF.a[TFQ[TF.i].id]='';saveDraft();TF.fromReview?(TF.fromReview=false,go(TFQ.length-1)):go(TF.i+1)}
+ else if(t.closest('#tfBack'))go(TF.fromReview?TFQ.length-1:TF.i-1,'back'),TF.fromReview=false;
+ else if(t.closest('#tfAgain')){TF.sent=false;TF.a={service:'',topics:[],size:'',place:'',question:'',timing:'',name:TF.a.name,email:TF.a.email,org:TF.a.org};saveDraft();go(0)}});
+$('#tf').addEventListener('keydown',e=>{if(TF.sent)return;const q=TFQ[TF.i],tag=e.target.tagName;
+ if(e.key==='Enter'&&!e.shiftKey){if(tag==='BUTTON'||tag==='A')return;e.preventDefault();next();return}
+ if((q.type==='one'||q.type==='many')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const k=KEYS.indexOf(e.key.toUpperCase());if(k>=0&&k<q.opts.length){e.preventDefault();pick(k)}}});
+const send=async()=>{const bad=TFQ.find(q=>valid(q));if(bad){TF.fromReview=true;go(TFQ.indexOf(bad),'back');setTimeout(()=>$('#tfErr').textContent=valid(bad),50);return}
+ const ok=$('#tfOk');ok.disabled=true;ok.textContent='Sending…';const db=await getDb(),id=db&&await uid();
+ if(!db||!id){ok.disabled=false;ok.textContent='Send enquiry';$('#tfErr').textContent='We couldn\'t send this from here. Please email hello@shipitto.space.';return}
+ const q={...TF.a,topics:TF.a.topics.join(', '),ref:'ENQ-'+Date.now().toString(36).toUpperCase().slice(-6),at:new Date().toLocaleString('en-GB')};
+ try{const d=db.doc('enquiries/'+id),sn=await tl(d.get()),prev=sn.exists&&Array.isArray(sn.data().items)?sn.data().items:[];await tl(d.set({items:[...prev,q].slice(-20)}));
+  TF.sent=true;try{localStorage.removeItem('sits-enquiry')}catch(e){}$('#tfPb').style.width='100%';$('#tfCount').textContent='Sent';$('#tfBack').style.visibility='hidden';
+  tfb.innerHTML=`<div class="done"><div class="ok-ic"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></div><div class="tfn">${esc(q.ref)}</div><h3 tabindex="-1" id="tfT">Thanks, ${esc(q.name.split(' ')[0])}. We're on it.</h3><p class="hp" style="max-width:460px">We'll reply to ${esc(q.email)} within two working days with the data that fits${q.place?' '+esc(q.place):' your area'}, a rough timeline and a fixed quote.</p><div class="tff"><a class="btn or" href="#f-017">Explore the demo meanwhile</a><button class="btn ln" type="button" id="tfAgain">Send another</button></div></div>`;$('#tfT').focus({preventScroll:true})}
+ catch(err){ok.disabled=false;ok.textContent='Send enquiry';$('#tfErr').textContent='Something went wrong. Please try again, or email hello@shipitto.space.'}};
+/* prefill from service links and the price calculator */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(!a||a.closest('#tf'))return;TF.a.service=a.dataset.svc;
+ if(a.id==='cGo'&&typeof P!=='undefined'){TF.a.size=P.area<1000?'Under 1,000 ha':P.area<=10000?'1,000 – 10,000 ha':P.area<=100000?'10,000 – 100,000 ha':'Bigger than that'}
+ saveDraft();if(!TF.sent){TF.fromReview=false;TF.i=1;render();setTimeout(()=>{const f=tfb.querySelector('.ch button');f&&f.focus({preventScroll:true})},700)}});
+render();
+
+/* marquee, reveal, spotlight, tilt */
+{const N=['Copernicus Sentinel-1','Sentinel-2','Sentinel-3','Landsat 8 & 9','Copernicus DEM','ERA5 climate','MODIS','Very-high-res commercial'];const h=N.map(n=>`<span>${n}</span>`).join('');$('#mqt').innerHTML=h+h}
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('[data-r]').forEach((el,i)=>{el.style.transitionDelay=(i%3*80)+'ms';io.observe(el)})}
+document.querySelectorAll('.spot').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+{const fr=$('#frame');const t=()=>{if(reduce){fr.style.setProperty('--tilt','0deg');return}const r=fr.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.75)));fr.style.setProperty('--tilt',(14*(1-k)).toFixed(2)+'deg')};addEventListener('scroll',t,{passive:true});t()}
+{let s='';for(let y=1972;y<=2026;y+=2){const v=y<1984?.18:y<1999?.3:y<2013?.42:y<2015?.55:y<2017?.78:.95;s+=`<i class="${y>=2015?'hi':''}" style="height:${Math.round(v*100)}%"></i>`}$('#arch').innerHTML=s}
+
+/* pricing */
+const P={bill:'y',freq:1,lay:new Set(['veg','wat']),area:5000};
+const areaFromSlider=v=>{const ha=Math.round(Math.pow(10,2+v/100*3));return ha<1000?Math.round(ha/50)*50:ha<10000?Math.round(ha/250)*250:Math.round(ha/2500)*2500};
+const price=()=>{let p=290+Math.min(P.area,20000)*0.04+Math.max(0,P.area-20000)*0.02;p*=P.freq;p*=1+Math.max(0,P.lay.size-2)*0.12;if(P.lay.size===0)p*=.9;if(P.bill==='y')p*=.8;return Math.round(p/10)*10};
+const gbp=n=>'£'+n.toLocaleString('en-GB');
+const drawPrice=()=>{$('#pDash').textContent=P.bill==='y'?'£390':'£490';$('#pDashN').textContent=(P.bill==='y'?'Billed annually':'Billed monthly')+' · up to 5,000 ha';
+ $('#cAreaV').textContent=P.area.toLocaleString('en-GB')+' ha';$('#cLayN').textContent=P.lay.size+' selected'+(P.lay.size>2?` (+${P.lay.size-2})`:'');
+ if(P.area>50000){$('#cOut').textContent='Platform';$('#cSub').textContent='Areas this large are scoped as a custom build.';$('#cGo').textContent='Talk to us';$('#cGo').dataset.svc='Tools and apps'}
+ else{$('#cOut').textContent=gbp(price());$('#cSub').textContent='per month, '+(P.bill==='y'?'billed annually':'billed monthly')+' · indicative';$('#cGo').textContent='Get an exact quote';$('#cGo').dataset.svc='Dashboards'}};
+$('#bill').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;P.bill=b.dataset.b;[...$('#bill').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
+$('#cArea').addEventListener('input',e=>{P.area=areaFromSlider(+e.target.value);drawPrice()});
+$('#cFreq').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;P.freq=+b.dataset.v;[...$('#cFreq').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
+$('#cLay').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;if(P.lay.has(k))P.lay.delete(k);else P.lay.add(k);b.setAttribute('aria-pressed',P.lay.has(k));drawPrice()});
+P.area=areaFromSlider(+$('#cArea').value);drawPrice();
+{const Y='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1F7A44" stroke-width="2" aria-label="Included"><path d="M3 8.5l3 3 7-7"/></svg>',N='<span aria-label="Not included">—</span>';
+ const R=[['Coverage'],['Area','One area','Up to 5,000 ha','Unlimited'],['History','Up to 3 years','Since 2015','Since 1972'],['Refresh','One-off','Every pass','Every pass'],['Layers & analysis'],['Vegetation, water, change',Y,Y,Y],['Radar (all-weather)','Add-on','Add-on',Y],['Custom models',N,N,Y],['Delivery'],['Report and maps',Y,Y,Y],['Live dashboard',N,Y,Y],['Alerts',N,Y,Y],['API access',N,'Read-only',Y],['Runs in your cloud',N,N,Y],['Support'],['Team seats','—','5','Unlimited'],['Response time','2 working days','1 working day','SLA']];
+ $('#cmpBody').innerHTML=R.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="${c===N?'no':''}">${c}</td>`).join('')}</tr>`).join('')}
+
+/* newsletter */
+$('#nl').addEventListener('submit',async e=>{e.preventDefault();const m=$('#nlMsg'),em=$('#nlE').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent='Please enter a valid email.';return}
+ m.textContent='Subscribing…';const db=await getDb(),id=db&&await uid();if(!db||!id){m.textContent='Couldn\'t subscribe from here. Email hello@shipitto.space with "subscribe".';return}
+ try{await tl(db.doc('subscribers/'+id).set({email:em,at:new Date().toLocaleString('en-GB')}));m.textContent='You\'re on the list. First briefing lands next month.';$('#nlE').value=''}catch(err){m.textContent='Something went wrong. Please try again.'}});
+
+/* ---------- demo: project 017 ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CROPC={'Grass (dairy)':'#3FB97A','Maize':'#E3B341','Winter cereal':'#7CC4F2','Hay meadow':'#9C8CF0','Vegetables':'#FF8A5C'};
+const LY=[{id:'tc',name:'True colour',lo:'',hi:'',bar:''},{id:'nd',name:'Vegetation',lo:'Bare',hi:'Lush',bar:'linear-gradient(90deg,#A50026,#F46D43,#FEE08B,#A6D96A,#1A9850,#006837)'},{id:'wa',name:'Water',lo:'Land',hi:'Water',bar:'linear-gradient(90deg,#1A1E27,#2896D2)'},{id:'ch',name:'Change',lo:'Loss',hi:'Gain',bar:'linear-gradient(90deg,#E2531A,#6B7180,#3FB97A)'}];
+const D={data:null,ids:null,bbox:null,m:0,layer:'nd',sel:-1,play:true,speed:1,scan:1,cmp:false,c:50,z:1,tx:0,ty:0,ready:false};
+const src=(l,m)=>`media/demo/${l}-${String(m).padStart(2,'0')}.webp`;
+const cache={};const load=u=>cache[u]||(cache[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(u);i.onerror=no;i.src=u}));
+const view=$('#view'),stage=$('#stage'),imA=$('#imA'),imB=$('#imB'),imC=$('#imC'),selc=$('#sel').getContext('2d'),stc=$('#stc').getContext('2d');
+const F=()=>D.data.fields,ST=()=>D.data.stats[D.m];
+const fmtHa=v=>Math.round(v).toLocaleString('en-GB')+' ha';
+
+/* map transform */
+const applyT=(anim=true)=>{stage.classList.toggle('nt',!anim);const r=view.clientWidth,h=view.clientHeight;D.tx=Math.min(0,Math.max(r-r*D.z,D.tx));D.ty=Math.min(0,Math.max(h-h*D.z,D.ty));stage.style.transform=`translate(${D.tx}px,${D.ty}px) scale(${D.z})`;view.classList.toggle('grab',D.z>1);if(D.cmp)syncCmp()};
+const zoomAt=(z,cx,cy)=>{const nz=Math.max(1,Math.min(6,z));const px=(cx-D.tx)/D.z,py=(cy-D.ty)/D.z;D.z=nz;D.tx=cx-px*nz;D.ty=cy-py*nz;applyT()};
+$('#zin').onclick=()=>zoomAt(D.z*1.6,view.clientWidth/2,view.clientHeight/2);
+$('#zout').onclick=()=>zoomAt(D.z/1.6,view.clientWidth/2,view.clientHeight/2);
+$('#zreset').onclick=()=>{D.z=1;D.tx=0;D.ty=0;applyT()};
+view.addEventListener('dblclick',e=>{const r=view.getBoundingClientRect();zoomAt(D.z*2,e.clientX-r.left,e.clientY-r.top)});
+view.addEventListener('wheel',e=>{if(!e.ctrlKey&&D.z===1&&e.deltaY>0)return;if(!e.ctrlKey&&!e.metaKey&&D.z===1)return;e.preventDefault();const r=view.getBoundingClientRect();zoomAt(D.z*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const toImg=(cx,cy)=>{const r=view.getBoundingClientRect();return[((cx-r.left-D.tx)/D.z)/r.width*1400,((cy-r.top-D.ty)/D.z)/r.height*800]};
+const fieldAt=(cx,cy)=>{if(!D.ids)return-1;const[x,y]=toImg(cx,cy).map(Math.floor);if(x<0||y<0||x>=1400||y>=800)return-1;return D.ids[y*1400+x]-1};
+let drag=null;
+view.addEventListener('pointerdown',e=>{if(e.target.closest('#cmph'))return;drag={x:e.clientX,y:e.clientY,tx:D.tx,ty:D.ty,moved:false};view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved&&D.z>1){view.classList.add('drag');D.tx=drag.tx+dx;D.ty=drag.ty+dy;applyT(false)}}
+ const tip=$('#tip');if(!D.ready||e.pointerType==='touch'){tip.style.display='none';return}const i=fieldAt(e.clientX,e.clientY);
+ if(i<0){tip.style.display='none';return}const f=F()[i],r=view.getBoundingClientRect();
+ tip.innerHTML=`<b>${f.name} · ${f.parish}</b>${f.crop} · NDVI ${f.ndvi[D.m].toFixed(2)} · ${f.ha} ha${f.stress[D.m]?' · <span style="color:#D9470F;font-weight:600">stress</span>':''}`;
+ tip.style.display='block';const x=e.clientX-r.left,y=e.clientY-r.top;tip.style.left=Math.min(x,r.width-220)+'px';tip.style.top=Math.min(y,r.height-60)+'px'});
+view.addEventListener('pointerleave',()=>$('#tip').style.display='none');
+view.addEventListener('pointerup',e=>{const d=drag;drag=null;view.classList.remove('drag');if(d&&!d.moved){const i=fieldAt(e.clientX,e.clientY);select(i>=0?i:-1)}});
+view.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setPlay(false);goMonth(D.m+1)}else if(e.key==='ArrowLeft'){e.preventDefault();setPlay(false);goMonth(D.m-1)}else if(e.key==='Escape')select(-1)});
+
+/* compare */
+$('#cmpBtn').onclick=()=>{D.cmp=!D.cmp;$('#cmpBtn').setAttribute('aria-pressed',D.cmp);$('#cmph').style.display=D.cmp?'block':'none';$('#cmptag').style.display=D.cmp?'inline-flex':'none';imC.style.display=D.cmp?'':'none';drawLayer()};
+{let cd=false;const cm=$('#cmph');cm.addEventListener('pointerdown',e=>{cd=true;cm.setPointerCapture(e.pointerId);e.stopPropagation()});cm.addEventListener('pointermove',e=>{if(!cd)return;const r=view.getBoundingClientRect();D.c=Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100));view.style.setProperty('--c',D.c+'%');stage.style.setProperty('--c',((D.c/100*view.clientWidth-D.tx)/D.z/view.clientWidth*100)+'%')});cm.addEventListener('pointerup',()=>cd=false)}
+const syncCmp=()=>{view.style.setProperty('--c',D.c+'%');stage.style.setProperty('--c',((D.c/100*view.clientWidth-D.tx)/D.z/view.clientWidth*100)+'%')};
+
+/* drawing */
+const drawStress=()=>{stc.clearRect(0,0,1400,800);if(D.layer==='tc'||!D.ids)return;const set=new Set(F().map((f,i)=>f.stress[D.m]?i+1:0).filter(Boolean));if(!set.size)return;
+ const im=stc.createImageData(1400,800),a=im.data,ids=D.ids;for(let y=1;y<799;y++)for(let x=1;x<1399;x++){const k=y*1400+x,v=ids[k];if(!set.has(v))continue;if(ids[k-1]!==v||ids[k+1]!==v||ids[k-1400]!==v||ids[k+1400]!==v){a[k*4]=255;a[k*4+1]=91;a[k*4+2]=31;a[k*4+3]=255}}stc.putImageData(im,0,0)};
+const drawSel=()=>{selc.clearRect(0,0,1400,800);if(D.sel<0||!D.ids)return;const b=D.bbox[D.sel],v=D.sel+1,ids=D.ids,im=selc.createImageData(1400,800),a=im.data;
+ for(let y=Math.max(2,b[1]);y<=Math.min(797,b[3]);y++)for(let x=Math.max(2,b[0]);x<=Math.min(1397,b[2]);x++){const k=y*1400+x;if(ids[k]!==v)continue;const e=ids[k-1]!==v||ids[k+1]!==v||ids[k-1400]!==v||ids[k+1400]!==v||ids[k-2]!==v||ids[k+2]!==v||ids[k-2800]!==v||ids[k+2800]!==v;a[k*4]=255;a[k*4+1]=255;a[k*4+2]=255;a[k*4+3]=e?255:70}selc.putImageData(im,0,0)};
+const drawLayer=()=>{imA.src=src(D.layer,D.m);if(D.cmp){imC.src=src(D.layer,0);syncCmp()}
+ const L=LY.find(l=>l.id===D.layer);$('#vleg').style.display=L.bar?'':'none';$('#lLo').textContent=L.lo;$('#lHi').textContent=L.hi;$('#lBar').style.background=L.bar;
+ $('#cmptag').textContent='January (right)';drawStress()};
+$('#mLayers').innerHTML=LY.map(l=>`<button type="button" data-l="${l.id}" aria-pressed="${l.id===D.layer}">${l.name}</button>`).join('');
+$('#mLayers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;D.layer=b.dataset.l;[...$('#mLayers').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawLayer();for(let m=0;m<12;m++)load(src(D.layer,m))});
+
+/* side panel, months, chart, alerts */
+const spark=(vals,m,w=300,h=56)=>{const X=k=>4+k/11*(w-8),Y=v=>h-6-Math.max(0,v)/0.9*(h-12);const p=k=>X(k).toFixed(1)+','+Y(vals[k]).toFixed(1);
+ return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;margin-top:8px" aria-hidden="true"><polyline points="${vals.map((_,k)=>p(k)).join(' ')}" fill="none" stroke="#3A3F4C" stroke-width="1.5" stroke-dasharray="3 3"/><polyline points="${vals.slice(0,m+1).map((_,k)=>p(k)).join(' ')}" fill="none" stroke="#3FB97A" stroke-width="2.2"/><circle cx="${X(m)}" cy="${Y(vals[m])}" r="4" fill="#FF5B1F"/></svg>`};
+let CM={};const cropMean=(c,m)=>{const k=c+'|'+m;if(k in CM)return CM[k];let t=0,a=0;for(const f of F())if(f.crop===c){t+=f.ndvi[m]*f.ha;a+=f.ha}return CM[k]=a?t/a:0};
+const drawField=()=>{const b=$('#fBox');if(D.sel<0){$('#fHint').textContent='click the map';b.innerHTML='<div class="fcard" style="color:#8B90A0;font-size:14px">Click any field on the map, or pick one below, to see its crop, size and vegetation through the year.</div>';return}
+ const f=F()[D.sel],m=D.m,v=f.ndvi[m],cm=cropMean(f.crop,m),dv=v-cm;$('#fHint').textContent='';
+ b.innerHTML=`<div class="fcard"><div class="nm">${f.name}${f.stress[m]?'<span class="tag">Stress</span>':''}</div><div class="mt">${f.crop} · ${f.ha} ha · ${f.parish}</div>
+ <div class="fr" style="margin-top:8px"><span>NDVI · ${MON[m]}</span><span>${v.toFixed(2)}</span></div><div class="fr"><span>vs ${f.crop.toLowerCase()} average</span><span style="color:${dv<-0.08?'#FF8A5C':dv>0.05?'#3FB97A':'#fff'}">${dv>=0?'+':''}${dv.toFixed(2)}</span></div>
+ <div class="fr" style="border:0"><span>Status</span><span style="color:${f.stress[m]?'#FF8A5C':'#3FB97A'}">${f.stress[m]?'Below expected growth':'On track'}</span></div>${spark(f.ndvi,m)}
+ <div class="fa"><button class="dbtn" type="button" id="fzoom">Zoom to field</button><button class="dbtn" type="button" id="fclear">Clear</button></div></div>`;
+ $('#fzoom').onclick=()=>zoomField(D.sel);$('#fclear').onclick=()=>select(-1)};
+const zoomField=i=>{const b=D.bbox[i],w=view.clientWidth,h=view.clientHeight,fw=(b[2]-b[0])/1400*w,fh=(b[3]-b[1])/800*h;D.z=Math.max(1,Math.min(3.2,Math.min(w/(fw*3.5),h/(fh*3.5))));const cx=(b[0]+b[2])/2/1400*w,cy=(b[1]+b[3])/2/800*h;D.tx=w/2-cx*D.z;D.ty=h/2-cy*D.z;applyT()};
+const select=i=>{D.sel=i;drawSel();drawField()};
+const drawAtt=()=>{const m=D.m,list=F().map((f,i)=>({i,f,d:f.ndvi[m]-cropMean(f.crop,m)})).filter(x=>x.f.stress[m]||x.d<-0.1).sort((a,b)=>a.d-b.d).slice(0,6);
+ $('#attN').textContent=list.length?'':'none this pass';
+ $('#att').innerHTML=list.map(x=>`<li><button type="button" data-f="${x.i}"><span>${x.f.name} <span style="color:#8B90A0;font-weight:400">· ${x.f.parish}</span></span><span class="v" style="color:#FF8A5C">${x.d.toFixed(2)}</span></button></li>`).join('')||'<li style="font-size:14px;color:#8B90A0">All fields within the normal range for their crop.</li>'};
+$('#att').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){setPlay(false);select(+b.dataset.f);zoomField(+b.dataset.f)}});
+const drawKpi=()=>{const s=ST(),p=D.data.stats[(D.m+11)%12],d=s.mean-p.mean;$('#kN').textContent=s.mean.toFixed(2);$('#kNd').textContent=(d>=0?'▲ +':'▼ ')+d.toFixed(2)+' vs '+MON[(D.m+11)%12];$('#kNd').style.color=d>=0?'#3FB97A':'#FF8A5C';
+ $('#kH').textContent=Math.round(s.healthy*100)+'%';$('#kS').textContent=fmtHa(s.stressed_ha);$('#kW').textContent=fmtHa(s.water_ha);$('#kC').textContent=fmtHa(s.changed_ha)};
+const drawMonths=()=>{const S=D.data.stats;$('#months').innerHTML=MON.map((n,k)=>`<button type="button" data-m="${k}" aria-current="${k===D.m}" aria-label="${n}, mean NDVI ${S[k].mean.toFixed(2)}, cloud ${S[k].cloud}%" style="--o:${(S[k].cloud/45).toFixed(2)}"><span class="b" style="height:${Math.round((S[k].mean-.25)/.5*26)+2}px"></span><span class="cl"></span><span>${n}</span></button>`).join('')};
+$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){setPlay(false);goMonth(+b.dataset.m)}});
+const chart=$('#chart');
+const drawChart=()=>{if(!D.data)return;const w=chart.clientWidth,h=chart.clientHeight;if(!w)return;const X=k=>30+k/11*(w-44),Y=v=>h-22-v/0.9*(h-34);
+ let s=[0,.3,.6,.9].map(v=>`<line x1="30" x2="${w-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1E222C"/><text x="24" y="${Y(v)+4}" fill="#6B7180" font-size="10" text-anchor="end" font-family="JetBrains Mono">${v}</text>`).join('');
+ s+=`<rect x="${X(D.m)-((w-44)/22)}" y="6" width="${(w-44)/11}" height="${h-28}" fill="rgba(255,255,255,.04)"/>`;
+ for(const c in CROPC){const vals=MON.map((_,k)=>cropMean(c,k));s+=`<polyline points="${vals.map((v,k)=>X(k).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${CROPC[c]}" stroke-width="2"/><circle cx="${X(D.m)}" cy="${Y(vals[D.m])}" r="3.5" fill="${CROPC[c]}"/>`}
+ const nr=w<420;s+=MON.map((n,k)=>nr&&k%2?'':`<text x="${X(k)}" y="${h-4}" fill="${k===D.m?'#FF8A5C':'#6B7180'}" font-size="10" text-anchor="middle" font-family="JetBrains Mono">${n}</text>`).join('');chart.innerHTML=s};
+$('#lgd').innerHTML=Object.entries(CROPC).map(([c,v])=>`<span><i style="background:${v}"></i>${c}</span>`).join('');
+new ResizeObserver(()=>{drawChart();if(D.cmp)syncCmp();applyT(false)}).observe(view);
+new ResizeObserver(drawChart).observe($('#chartBox'));
+chart.addEventListener('click',e=>{const r=chart.getBoundingClientRect(),k=Math.round((e.clientX-r.left-30)/(r.width-44)*11);if(k>=0&&k<12){setPlay(false);goMonth(k)}});
+chart.addEventListener('pointermove',e=>{const r=chart.getBoundingClientRect(),k=Math.round((e.clientX-r.left-30)/(r.width-44)*11);$('#hov').textContent=k>=0&&k<12&&D.data?`${MON[k]} · farm ${D.data.stats[k].mean.toFixed(2)}`:''});
+chart.addEventListener('pointerleave',()=>$('#hov').textContent='');
+let ALERTS=[];
+const buildAlerts=()=>{const A=[],S=D.data.stats;
+ for(let m=0;m<12;m++){const st=F().map((f,i)=>({f,i})).filter(x=>x.f.stress[m]&&!x.f.stress[(m+11)%12]);const byC={};st.forEach(x=>(byC[x.f.crop]=byC[x.f.crop]||[]).push(x));
+  for(const c in byC)A.push({m,t:`${c}: growth below normal in ${byC[c].length} field${byC[c].length>1?'s':''}`,f:byC[c][0].i});
+  for(const c in CROPC){const a=cropMean(c,(m+11)%12),b=cropMean(c,m);if(a-b>.22&&m>4)A.push({m,t:`${c}: cut or harvest detected across most fields`})}
+  if(m===4)A.push({m,t:`Land cleared at one site, about ${D.data.site_ha} ha`});
+  if(S[m].water_ha<S[(m+11)%12].water_ha-1.2)A.push({m,t:`St Saviour's Reservoir: open water down to ${fmtHa(S[m].water_ha)}`});
+  if(S[m].cloud>=30)A.push({m,t:`High cloud (${S[m].cloud}%). Masked areas excluded from figures`})}
+ ALERTS=A};
+const drawAlerts=()=>{const now=ALERTS.filter(a=>a.m<=D.m).length;$('#alN').textContent=now+' so far';$('#log').innerHTML=ALERTS.map((a,k)=>`<li><button type="button" data-a="${k}" class="${a.m>D.m?'fut':''}"><span class="tt">${MON[a.m]}</span><span>${a.t}</span></button></li>`).join('')};
+$('#log').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=ALERTS[+b.dataset.a];setPlay(false);goMonth(a.m);if(a.f!=null){select(a.f);zoomField(a.f)}});
+const drawAll=()=>{$('#hDate').textContent=`Pass ${D.m+1} · ${MON[D.m]}`;$('#hCloud').textContent=`Cloud ${ST().cloud}%${D.layer==='nd'?' · masked':''}`;$('#mPhase').textContent=D.scan<1?'Acquiring '+MON[D.m]:'Processed '+MON[D.m];
+ [...$('#months').children].forEach((b,k)=>b.setAttribute('aria-current',k===D.m));drawKpi();drawField();drawAtt();drawChart();drawAlerts()};
+
+/* time */
+const goMonth=async(m,scan=false)=>{m=(m+12)%12;const u=src(D.layer,m);try{await load(u)}catch(e){}
+ if(scan&&!reduce){imB.style.setProperty('--s','0%');$('#scanl').style.left='0%';imB.src=u;D.scan=0;$('#scanl').style.display='';D.m=m;drawAll();D.scan=0}
+ else{D.m=m;D.scan=1;imA.src=u;imB.removeAttribute('src');$('#scanl').style.display='none';drawStress();drawAll()}
+ load(src(D.layer,(m+1)%12))};
+const setPlay=p=>{D.play=p;$('#play').setAttribute('aria-label',p?'Pause':'Play');$('#play').innerHTML=p?'<svg width="16" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>'};
+$('#play').onclick=()=>setPlay(!D.play);$('#spd').onchange=e=>D.speed=+e.target.value;
+let raf=0,last=0,hold=0,running=false;
+const frame=now=>{const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+ if(D.ready&&D.scan<1){D.scan=Math.min(1,D.scan+dt*.55*D.speed);const p=(D.scan*100).toFixed(2)+'%';imB.style.setProperty('--s',p);$('#scanl').style.setProperty('--s',p);$('#scanl').style.left=p;
+  if(D.scan>=1){imA.src=imB.src;imB.removeAttribute('src');$('#scanl').style.display='none';drawStress();drawAll()}}
+ else if(D.ready&&D.play){hold+=dt*D.speed;if(hold>1.4){hold=0;goMonth(D.m+1,true)}}
+ raf=requestAnimationFrame(frame)};
+
+/* load data */
+const initDemo=async()=>{if(D.data)return;
+ try{const [j]=await Promise.all([fetch('media/demo/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}),load(src('nd',0))]);j.fields=j.f.map(r=>({name:'Field '+r[0],parish:j.parishes[r[1]],crop:j.crops[r[2]],ha:r[3],ndvi:r[4].map(v=>v/100),stress:[...r[5]].map(c=>c==='1')}));delete j.f;D.data=j;CM={};
+  const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='media/demo/ids.png'});
+  const c=document.createElement('canvas');c.width=1400;c.height=800;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const p=x.getImageData(0,0,1400,800).data;
+  D.ids=new Uint16Array(1400*800);for(let k=0;k<D.ids.length;k++)D.ids[k]=p[k*4]+p[k*4+1]*256;
+  D.bbox=j.fields.map(()=>[1400,800,0,0]);for(let y=0;y<800;y++)for(let x2=0;x2<1400;x2++){const v=D.ids[y*1400+x2];if(!v)continue;const b=D.bbox[v-1];if(x2<b[0])b[0]=x2;if(y<b[1])b[1]=y;if(x2>b[2])b[2]=x2;if(y>b[3])b[3]=y}
+  $('#mSub').textContent=`Guernsey · Project 017 · ${j.fields.length.toLocaleString('en-GB')} fields · ${fmtHa(j.farm_ha)} · modelled imagery`;
+  buildAlerts();drawMonths();D.ready=true;$('#vload').style.display='none';drawLayer();goMonth(0);for(let m=0;m<12;m++)load(src('nd',m))}
+ catch(e){$('#vload').textContent='The imagery could not load. Please refresh the page.'}};
+$('#csv').addEventListener('click',async()=>{if(!D.data)return;const rows=[['field','crop','hectares',...MON.map(m=>'ndvi_'+m.toLowerCase())],...F().map(f=>[f.name,f.crop,f.ha,...f.ndvi])].map(r=>r.join(',')).join('\n');
+ try{await navigator.clipboard.writeText(rows);$('#csv').textContent='Copied '+F().length+' fields'}catch(e){$('#csv').textContent='Copy blocked'}setTimeout(()=>$('#csv').textContent='Copy CSV',2500)});
+$('#share').addEventListener('click',async()=>{const u='https://shipitto.space/f/017';try{await navigator.clipboard.writeText(u);$('#share').textContent='Copied'}catch(e){$('#share').textContent=u}setTimeout(()=>$('#share').textContent='Copy link',2500)});
+
+/* routing */
+const showMission=ref=>{$('#home').style.display='none';$('#foot').style.display='none';$('#mission').classList.add('on');onScroll();window.scrollTo(0,0);hv.pause();
+ if(ref!=='017'){document.title='Project '+ref+' — ShipItToSpace';$('#mTitle').textContent='Project '+ref+' is private';$('#mSub').innerHTML='Client dashboards are private to each client. Explore <a href="#f-017" style="color:#FF8A5C">project 017</a>, our public sample.';$('#mBody').style.display='none';$('#mPhase').textContent='Private';cancelAnimationFrame(raf);running=false;return}
+ document.title='Project 017 — Guernsey crop health monitor · ShipItToSpace';$('#mTitle').textContent='Guernsey crop health monitor';$('#mBody').style.display='';
+ setPlay(!reduce);initDemo().then(()=>{drawChart();applyT(false)});
+ if(!running){running=true;last=0;raf=requestAnimationFrame(frame)}};
+const showHome=()=>{document.title='ShipItToSpace — Earth observation data';$('#mission').classList.remove('on');$('#home').style.display='';$('#foot').style.display='';cancelAnimationFrame(raf);running=false;onScroll();if(!reduce&&$('#vbtn').getAttribute('aria-label').startsWith('Pause'))hv.play().catch(()=>{})};
+const route=()=>{const m=location.pathname.match(/\/f\/([A-Za-z0-9-]+)/)||location.hash.match(/^#f-([A-Za-z0-9-]+)$/);if(m)showMission(m[1].toUpperCase());else if($('#mission').classList.contains('on')){showHome();const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else scrollTo(0,0)}};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
