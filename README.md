@@ -24,11 +24,13 @@ Then open http://localhost:8080. Use a server rather than opening the file direc
 ## Routes
 
 - `/` is the home page.
-- `/#f-017` opens the demo. The script also recognises `/f/017`. To make that path work on your host, rewrite `/f/*` to `/index.html`. On Cloudflare Pages, put this in a `_redirects` file:
+- `/#f-017` opens the demo. The script also recognises `/f/017`. The included `_redirects` file serves the home page for `/f/*`:
 
   ```
-  /f/*  /index.html  200
+  /f/*  /  200
   ```
+
+  (Pointing it at `/index.html` makes Cloudflare report an infinite loop, because it strips `.html` and `/index` from URLs.)
 
 - Any other project number shows a "this project is private" page.
 
@@ -104,3 +106,7 @@ python3 demo_gsy.py   # ../media/demo (monthly layers, ids.png, data.json)
 ```
 
 Coastline: geo-maps `countries-coastline-10m`, derived from OpenStreetMap. © OpenStreetMap contributors, ODbL. Keep the attribution in the footer.
+
+## Launch list
+
+The `#launch` section collects interest in future payload services: what people would send to space, when, and their email. Like the other forms it saves through Claude's artifact storage when hosted on claude.ai; on your own host, connect the `#llf` submit handler to your backend.

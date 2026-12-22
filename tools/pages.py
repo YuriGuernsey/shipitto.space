@@ -81,7 +81,7 @@ def page(slug, title, desc, body, ld=None, robots='index,follow', canonical=True
 <body>
 <header class="nav"><nav class="wrap" aria-label="Main">
 <a class="logo" href="index.html">{LOGO}ShipItToSpace</a>
-<div class="links"><a href="index.html#services">Services</a><a href="index.html#industries">Industries</a><a href="index.html#pricing">Pricing</a><a href="index.html#f-017">Live demo</a><a class="btn" href="index.html#snapshot">Free snapshot</a></div>
+<div class="links"><a href="index.html#services">Services</a><a href="index.html#industries">Industries</a><a href="index.html#pricing">Pricing</a><a href="index.html#launch">Launch</a><a href="index.html#f-017">Live demo</a><a class="btn" href="index.html#snapshot">Free snapshot</a></div>
 </nav></header>
 <main>
 {body}
@@ -213,7 +213,7 @@ urls = [('', '1.0', 'monthly')] + [(d['slug'], '0.8', 'monthly') for d in INDUST
 files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{DOMAIN}/{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u, p, c in urls) + '</urlset>\n'
 files['robots.txt'] = f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n'
-files['_redirects'] = '/f/*  /index.html  200\n'
+files['_redirects'] = '/f/*  /  200\n'
 files['_headers'] = '''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
